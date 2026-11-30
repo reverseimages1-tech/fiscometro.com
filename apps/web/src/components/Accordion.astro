@@ -1,0 +1,38 @@
+---
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  title?: string;
+  /** Heading id, for anchors and the table of contents. */
+  id?: string;
+}
+
+// <details>-based: works without JavaScript (spec §4).
+const { items, title = 'Domande frequenti', id = 'domande-frequenti' } = Astro.props;
+---
+
+<section aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <div class="mt-4 divide-y divide-border rounded-card border border-border bg-surface">
+    {items.map((item) => (
+      <details class="group px-4 sm:px-5">
+        <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          <span>{item.q}</span>
+          <svg
+            class="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M5.2 7.2a.75.75 0 0 1 1.06 0L10 10.94l3.74-3.73a.75.75 0 1 1 1.06 1.06l-4.27 4.27a.75.75 0 0 1-1.06 0L5.2 8.27a.75.75 0 0 1 0-1.06z" />
+          </svg>
+        </summary>
+        <p class="pb-4 text-ink">{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

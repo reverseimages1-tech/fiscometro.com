@@ -1,0 +1,25 @@
+---
+import SoonBadge from './SoonBadge.astro';
+
+interface Props {
+  label: string;
+  path: string;
+  live: boolean;
+  class?: string;
+}
+
+// Pages that don't exist yet are shown as text with a badge, never as a broken link.
+const { label, path, live, class: className } = Astro.props;
+const current = Astro.url.pathname === path;
+---
+
+{live ? (
+  <a href={path} class={className} aria-current={current ? 'page' : undefined}>
+    {label}
+  </a>
+) : (
+  <span class:list={[className, 'text-muted']}>
+    {label}
+    <SoonBadge />
+  </span>
+)}

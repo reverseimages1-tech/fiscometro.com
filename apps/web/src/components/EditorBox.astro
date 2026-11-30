@@ -1,0 +1,44 @@
+---
+import NavLink from './NavLink.astro';
+import { METHODOLOGY_LINK, SITE } from '../lib/site';
+
+interface Props {
+  /** Defaults to the site editor. */
+  editor?: string;
+  /** Content written with AI help (spec §16): always disclosed. */
+  aiAssisted?: boolean;
+}
+
+const { editor = SITE.editor.name, aiAssisted = true } = Astro.props;
+const initials = editor
+  .split(' ')
+  .map((w) => w[0])
+  .join('')
+  .slice(0, 2);
+---
+
+<aside
+  aria-label="Chi cura questa pagina"
+  class="flex gap-4 rounded-card border border-border bg-surface p-5"
+>
+  <div
+    class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary font-heading font-bold text-on-primary"
+    aria-hidden="true"
+  >
+    {initials}
+  </div>
+  <div>
+    <p class="font-semibold text-ink">
+      A cura di {editor}
+      <span class="font-normal text-muted"> · Editor</span>
+    </p>
+    <p class="mt-1 text-sm text-muted">
+      {aiAssisted
+        ? 'Testo scritto con l’aiuto dell’intelligenza artificiale, controllato sulle fonti ufficiali e approvato dall’editor prima della pubblicazione.'
+        : 'Testo controllato sulle fonti ufficiali e approvato dall’editor prima della pubblicazione.'}
+    </p>
+    <p class="mt-2 text-sm">
+      <NavLink label="Come lavoriamo" path={METHODOLOGY_LINK.path} live={METHODOLOGY_LINK.live} />
+    </p>
+  </div>
+</aside>

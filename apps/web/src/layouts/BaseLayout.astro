@@ -1,14 +1,19 @@
 ---
 import '../styles/global.css';
+import Fonts from '../components/Fonts.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   /** Unique <title>, max 60 characters (spec §9). */
   title: string;
   /** Unique meta description, max 155 characters (spec §9). */
   description: string;
+  /** Keep the page out of search results (dev/preview pages). */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -18,17 +23,33 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Apply the saved theme before first paint (no flash). No saved choice = follow the system.
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {
+        // Storage blocked (private mode): follow the system theme.
+      }
+    </script>
+    <Fonts />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body class="flex min-h-dvh flex-col antialiased">
-    <div class="flex-1">
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#contenuto"
+      class="sr-only z-50 rounded-input bg-primary px-4 py-2 font-semibold text-on-primary focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Vai al contenuto
+    </a>
+    <Header />
+    <main id="contenuto" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
-    </div>
-    <footer class="border-t border-border px-4 py-6 text-center text-sm text-muted">
-      Fiscometro non è un sito della Pubblica Amministrazione. I risultati hanno valore indicativo.
-    </footer>
+    </main>
+    <Footer />
   </body>
 </html>

@@ -1,0 +1,30 @@
+---
+/**
+ * Reserved ad space (spec §11). The fixed min-height keeps CLS at zero whether or not an ad
+ * loads; the space never collapses. The AdSense code is added in Sprint 5, after consent (CMP).
+ *
+ * Slot 1: below the tool/result (never between inputs and result). Mobile 300×250, desktop up to 336×280.
+ * Slot 2: in-content, only after 600+ words. Slot 3: above the footer (optional).
+ */
+interface Props {
+  /** `slot` is reserved by Astro, hence `position`. */
+  position: 1 | 2 | 3;
+  class?: string;
+}
+
+const { position, class: className } = Astro.props;
+const heights: Record<Props['position'], string> = {
+  1: 'min-h-[274px] md:min-h-[304px]',
+  2: 'min-h-[304px]',
+  3: 'min-h-[274px] md:min-h-[114px]',
+};
+---
+
+<aside
+  aria-label="Pubblicità"
+  class:list={['no-print mx-auto flex w-full max-w-[728px] flex-col', heights[position], className]}
+  data-ad-slot={position}
+>
+  <span class="mb-1 text-center text-xs tracking-wide text-muted uppercase">Pubblicità</span>
+  <div class="flex-1 rounded-input border border-dashed border-border bg-surface/50"></div>
+</aside>

@@ -1,0 +1,223 @@
+---
+import Logo from './Logo.astro';
+import NavLink from './NavLink.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import ToolSearch from '../islands/ToolSearch';
+import { CATEGORIES, TOOLS, categoryLabel, toolsByCategory } from '../lib/tools';
+import { GUIDE_LINK } from '../lib/site';
+
+const searchTools = TOOLS.map((t) => ({
+  name: t.name,
+  path: t.path,
+  description: t.description,
+  category: categoryLabel(t.category),
+  keywords: t.keywords,
+  live: t.live,
+}));
+---
+
+<header class="no-print sticky top-0 z-40 h-16 border-b border-border bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/85">
+  <div class="mx-auto flex h-full max-w-content items-center gap-2 px-4">
+    <Logo />
+
+    <nav aria-label="Menu principale" class="ml-6 hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {CATEGORIES.map((cat) => (
+          <li class="relative" data-disclosure>
+            <button
+              type="button"
+              class="group inline-flex h-10 items-center gap-1 rounded-input px-3 text-[15px] font-medium text-ink hover:bg-primary/10 hover:text-primary aria-expanded:text-primary"
+              aria-expanded="false"
+              aria-controls={`menu-${cat.id}`}
+            >
+              {cat.label}
+              <svg
+                class="size-4 transition-transform group-aria-expanded:rotate-180"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M5.2 7.2a.75.75 0 0 1 1.06 0L10 10.94l3.74-3.73a.75.75 0 1 1 1.06 1.06l-4.27 4.27a.75.75 0 0 1-1.06 0L5.2 8.27a.75.75 0 0 1 0-1.06z" />
+              </svg>
+            </button>
+            <div
+              id={`menu-${cat.id}`}
+              class="absolute top-full left-0 mt-2 w-80 rounded-card border border-border bg-surface p-2 shadow-card"
+              hidden
+            >
+              <ul>
+                {toolsByCategory(cat.id).map((tool) => (
+                  <li>
+                    {tool.live ? (
+                      <a
+                        href={tool.path}
+                        class="block rounded-input px-3 py-2 text-ink no-underline hover:bg-primary/10 hover:text-ink"
+                      >
+                        <span class="block text-[15px] font-semibold">{tool.name}</span>
+                        <span class="block text-sm text-muted">{tool.description}</span>
+                      </a>
+                    ) : (
+                      <div class="px-3 py-2">
+                        <NavLink
+                          label={tool.name}
+                          path={tool.path}
+                          live={false}
+                          class="block text-[15px] font-semibold"
+                        />
+                        <span class="block text-sm text-muted">{tool.description}</span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+        <li class="px-3 text-[15px] font-medium">
+          <NavLink {...GUIDE_LINK} class="text-ink no-underline hover:text-primary" />
+        </li>
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1">
+      <ToolSearch client:idle tools={searchTools} />
+      <ThemeToggle />
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-input text-ink hover:bg-primary/10 hover:text-primary lg:hidden"
+        aria-label="Apri il menu"
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+        data-menu-open
+      >
+        <svg
+          class="size-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <dialog
+    id="mobile-menu"
+    aria-label="Menu"
+    class="m-0 h-dvh max-h-none w-full max-w-none bg-surface text-ink backdrop:bg-black/40"
+  >
+    <div class="flex h-16 items-center justify-between border-b border-border px-4">
+      <Logo />
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-input text-ink hover:bg-primary/10"
+        aria-label="Chiudi il menu"
+        data-menu-close
+      >
+        <svg
+          class="size-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Menu principale (mobile)" class="px-4 py-6">
+      {CATEGORIES.map((cat) => (
+        <section class="mb-6">
+          <h2 class="mb-2 text-sm font-bold tracking-wide text-muted uppercase">{cat.label}</h2>
+          <ul class="space-y-1">
+            {toolsByCategory(cat.id).map((tool) => (
+              <li>
+                <NavLink
+                  label={tool.name}
+                  path={tool.path}
+                  live={tool.live}
+                  class="block rounded-input py-2 text-base font-medium text-ink no-underline"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <NavLink {...GUIDE_LINK} class="block py-2 text-base font-semibold text-ink no-underline" />
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  // Desktop mega-menu: disclosure buttons (Escape, outside click and focus-out close them).
+  const disclosures = [...document.querySelectorAll<HTMLElement>('[data-disclosure]')];
+
+  function setOpen(item: HTMLElement, open: boolean) {
+    const button = item.querySelector('button');
+    const panel = button && document.getElementById(button.getAttribute('aria-controls') ?? '');
+    if (!button || !panel) return;
+    button.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+
+  for (const item of disclosures) {
+    item.querySelector('button')?.addEventListener('click', (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      disclosures.forEach((d) => setOpen(d, d === item && open));
+    });
+    item.addEventListener('focusout', (event) => {
+      if (!item.contains(event.relatedTarget as Node | null)) setOpen(item, false);
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element).closest('[data-disclosure]')) {
+      disclosures.forEach((d) => setOpen(d, false));
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = disclosures.find(
+      (d) => d.querySelector('button')?.getAttribute('aria-expanded') === 'true',
+    );
+    if (open) {
+      setOpen(open, false);
+      open.querySelector('button')?.focus();
+    }
+  });
+
+  // Mobile menu: native <dialog> (focus trap and Escape for free).
+  const dialog = document.getElementById('mobile-menu') as HTMLDialogElement | null;
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => dialog?.showModal());
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog?.close());
+
+  // Theme toggle: follows the system until the user picks one (spec §6 #11).
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => {
+    const theme = document.documentElement.dataset.theme;
+    return theme ? theme === 'dark' : systemDark.matches;
+  };
+  const syncToggle = () => toggle?.setAttribute('aria-pressed', String(isDark()));
+
+  toggle?.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage unavailable (private mode): the choice lasts for this page only.
+    }
+    syncToggle();
+  });
+  systemDark.addEventListener('change', syncToggle);
+  syncToggle();
+</script>

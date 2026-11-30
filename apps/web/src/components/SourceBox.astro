@@ -1,0 +1,45 @@
+---
+import { SITE } from '../lib/site';
+import { formatDate } from '../lib/format';
+
+export interface Source {
+  label: string;
+  url: string;
+}
+
+interface Props {
+  sources: Source[];
+  /** Date the sources were last checked (ISO "2026-11-28"). */
+  checkedAt?: string;
+  /** Tax tools: add the "stima indicativa" note (spec §10). */
+  estimate?: boolean;
+}
+
+const { sources, checkedAt, estimate = false } = Astro.props;
+---
+
+<aside aria-labelledby="fonti" class="rounded-card border border-border bg-surface p-5">
+  <h2 id="fonti" class="text-lg md:text-xl">
+    Fonti ufficiali
+  </h2>
+  <ul class="mt-3 list-disc space-y-1.5 pl-5">
+    {sources.map((s) => (
+      <li>
+        <a href={s.url} target="_blank" rel="noopener noreferrer">
+          {s.label}
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {checkedAt && (
+    <p class="mt-3 text-sm text-muted">
+      Fonti verificate il <time datetime={checkedAt}>{formatDate(checkedAt)}</time>.
+    </p>
+  )}
+  <p class="mt-3 text-sm text-muted">
+    {estimate &&
+      'Il risultato è una stima indicativa e non sostituisce il parere di un professionista. '}
+    {SITE.disclaimer}
+  </p>
+</aside>

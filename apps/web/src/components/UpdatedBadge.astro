@@ -1,0 +1,31 @@
+---
+import { formatMonthYear, toIsoDay } from '../lib/format';
+
+interface Props {
+  /** Content `updatedAt` (ISO "2026-11-28" or Date). */
+  date: string | Date;
+  /** Show "Fonti verificate" when the page passed the fact-check protocol (spec §16). */
+  verified?: boolean;
+}
+
+const { date, verified = true } = Astro.props;
+---
+
+<p class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-border bg-surface px-3 py-1 text-sm text-muted">
+  <svg class="size-4 text-success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path
+      fill-rule="evenodd"
+      d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4z"
+      clip-rule="evenodd"
+    ></path>
+  </svg>
+  <span>
+    Aggiornato a <time datetime={toIsoDay(date)}>{formatMonthYear(date)}</time>
+  </span>
+  {verified && (
+    <>
+      <span aria-hidden="true">·</span>
+      <span>Fonti verificate</span>
+    </>
+  )}
+</p>

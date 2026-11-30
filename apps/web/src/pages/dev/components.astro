@@ -1,0 +1,121 @@
+---
+// Internal design-system preview (spec §15 Sprint 1). noindex; excluded from the sitemap in Sprint 5.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import UpdatedBadge from '../../components/UpdatedBadge.astro';
+import Accordion from '../../components/Accordion.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+import SourceBox from '../../components/SourceBox.astro';
+import EditorBox from '../../components/EditorBox.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ComponentsPlayground from '../../islands/ComponentsPlayground';
+
+const colors = [
+  ['bg', 'Sfondo pagina'],
+  ['surface', 'Card, pannello'],
+  ['ink', 'Testo'],
+  ['muted', 'Testo secondario'],
+  ['border', 'Bordi'],
+  ['border-strong', 'Bordi dei campi'],
+  ['primary', 'Pulsanti, link'],
+  ['primary-hover', 'Hover'],
+  ['accent', 'Evidenze'],
+  ['success', 'Esito positivo'],
+  ['error', 'Errore'],
+  ['warning', 'Attenzione'],
+];
+const segments = ['cognome', 'nome', 'anno', 'mese', 'giorno', 'comune', 'controllo'];
+const card = 'rounded-card border border-border bg-surface p-5 shadow-card sm:p-6';
+---
+
+<BaseLayout
+  title="Componenti – Fiscometro"
+  description="Anteprima interna del design system di Fiscometro."
+  noindex
+>
+  <div class="mx-auto max-w-content space-y-10 px-4 py-10">
+    <div class="space-y-4">
+      <Breadcrumbs items={[{ label: 'Sviluppo' }, { label: 'Componenti' }]} />
+      <h1>Design system</h1>
+      <p class="max-w-text text-muted">
+        Anteprima interna di token e componenti. Usa il pulsante del tema nell’intestazione per
+        controllare la modalità scura.
+      </p>
+      <UpdatedBadge date="2026-11-30" />
+    </div>
+
+    <section class={card} aria-labelledby="colori">
+      <h2 id="colori">Colori</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {colors.map(([token, use]) => (
+          <li>
+            <span
+              class="block h-14 rounded-input border border-border"
+              style={`background: var(--${token})`}
+            />
+            <span class="mt-1 block font-mono text-xs text-ink">--{token}</span>
+            <span class="block text-xs text-muted">{use}</span>
+          </li>
+        ))}
+      </ul>
+      <h3 class="mt-6">Segmenti del codice fiscale</h3>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {segments.map((s) => (
+          <li
+            class="rounded-md px-3 py-1.5 text-sm font-medium text-ink"
+            style={`background: var(--seg-${s})`}
+          >
+            {s}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class={card} aria-labelledby="tipografia">
+      <h2 id="tipografia">Tipografia</h2>
+      <div class="mt-4 space-y-3">
+        <p class="font-heading text-3xl font-extrabold md:text-[2.5rem]">H1 Manrope 800</p>
+        <p class="font-heading text-[1.375rem] font-bold md:text-[1.75rem]">H2 Manrope 700</p>
+        <p class="font-heading text-lg font-bold md:text-xl">H3 Manrope 700</p>
+        <p class="max-w-text">
+          Corpo del testo in Inter: il codice fiscale ha 16 caratteri e si calcola da cognome, nome,
+          data e comune di nascita. Importi sempre in formato italiano: 1.234,56 €.
+        </p>
+        <p class="text-sm font-semibold md:text-[15px]">Etichetta dei campi, Inter 600</p>
+        <p class="font-mono text-2xl font-semibold tracking-[0.06em] tabular-nums md:text-[32px]">
+          RSSMRA85T10H501O · 1.234,56 €
+        </p>
+      </div>
+    </section>
+
+    <ComponentsPlayground client:visible />
+
+    <section class="space-y-4" aria-labelledby="annunci">
+      <h2 id="annunci">AdSlot</h2>
+      <AdSlot position={1} />
+    </section>
+
+    <div class="mx-auto max-w-text space-y-10">
+      <Accordion
+        items={[
+          {
+            q: 'Dal codice fiscale si può risalire al nome?',
+            a: 'No. Il codice contiene solo alcune lettere di cognome e nome, quindi non è possibile ricostruirli.',
+          },
+          {
+            q: 'Il calcolo è uguale a quello dell’Agenzia delle Entrate?',
+            a: 'Usa lo stesso algoritmo. Il codice ufficiale resta quello sulla tua tessera sanitaria, perché in rari casi (omocodia) l’Agenzia cambia alcuni caratteri.',
+          },
+        ]}
+      />
+      <RelatedTools
+        slugs={['codice-fiscale-inverso', 'verifica-codice-fiscale', 'calcolo-iva', 'calcolo-tfr']}
+      />
+      <SourceBox
+        sources={[{ label: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/' }]}
+        checkedAt="2026-11-30"
+      />
+      <EditorBox />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import NavLink from './NavLink.astro';
+import { CATEGORIES, toolsByCategory } from '../lib/tools';
+import { SITE, SITE_PAGES } from '../lib/site';
+
+const year = new Date().getFullYear();
+const linkClass = 'text-sm text-ink no-underline hover:text-primary hover:underline';
+---
+
+<footer class="no-print mt-16 border-t border-border bg-surface">
+  <div class="mx-auto max-w-content px-4 py-12">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+      {CATEGORIES.map((cat) => (
+        <nav aria-labelledby={`footer-${cat.id}`}>
+          <h2 id={`footer-${cat.id}`} class="mb-3 text-sm font-bold text-ink">
+            {cat.label}
+          </h2>
+          <ul class="space-y-2">
+            {toolsByCategory(cat.id).map((tool) => (
+              <li>
+                <NavLink label={tool.name} path={tool.path} live={tool.live} class={linkClass} />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      <nav aria-labelledby="footer-fiscometro">
+        <h2 id="footer-fiscometro" class="mb-3 text-sm font-bold text-ink">
+          Fiscometro
+        </h2>
+        <ul class="space-y-2">
+          {SITE_PAGES.map((page) => (
+            <li>
+              <NavLink {...page} class={linkClass} />
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-10 border-t border-border pt-6 text-sm text-muted">
+      <p>{SITE.disclaimer}</p>
+      <p class="mt-2">
+        © {year}
+        {SITE.name}. Calcoli eseguiti nel tuo browser: i dati che inserisci non lasciano il tuo
+        dispositivo.
+      </p>
+    </div>
+  </div>
+</footer>

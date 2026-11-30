@@ -1,0 +1,40 @@
+---
+import SoonBadge from './SoonBadge.astro';
+import { getTool, type Tool } from '../lib/tools';
+
+interface Props {
+  /** Tool slugs, usually from the page's `related` frontmatter. */
+  slugs: string[];
+  title?: string;
+}
+
+const { slugs, title = 'Strumenti correlati' } = Astro.props;
+const tools = slugs.map(getTool).filter((t): t is Tool => Boolean(t));
+---
+
+<section aria-labelledby="strumenti-correlati">
+  <h2 id="strumenti-correlati">{title}</h2>
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+    {tools.map((tool) => (
+      <li>
+        {tool.live ? (
+          <a
+            href={tool.path}
+            class="block h-full rounded-card border border-border bg-surface p-4 text-ink no-underline shadow-card transition-colors hover:border-primary hover:text-ink"
+          >
+            <span class="block font-heading font-bold">{tool.name}</span>
+            <span class="mt-1 block text-sm text-muted">{tool.description}</span>
+          </a>
+        ) : (
+          <div class="h-full rounded-card border border-dashed border-border bg-surface p-4">
+            <span class="block font-heading font-bold text-muted">
+              {tool.name}
+              <SoonBadge />
+            </span>
+            <span class="mt-1 block text-sm text-muted">{tool.description}</span>
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>

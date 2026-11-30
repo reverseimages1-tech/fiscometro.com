@@ -1,0 +1,40 @@
+---
+export interface Crumb {
+  label: string;
+  /** Omit for the current page (always the last item). */
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+// "Home" is added automatically. BreadcrumbList JSON-LD comes with ToolLayout (Sprint 5).
+const items: Crumb[] = [{ label: 'Home', href: '/' }, ...Astro.props.items];
+---
+
+<nav aria-label="Percorso" class="text-sm">
+  <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted">
+    {items.map((item, i) => {
+      const last = i === items.length - 1;
+      return (
+        <li class="flex items-center gap-1.5">
+          {item.href && !last ? (
+            <a href={item.href} class="text-muted underline-offset-2 hover:text-primary">
+              {item.label}
+            </a>
+          ) : (
+            <span class="font-medium text-ink" aria-current={last ? 'page' : undefined}>
+              {item.label}
+            </span>
+          )}
+          {!last && (
+            <span aria-hidden="true" class="text-muted">
+              ›
+            </span>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
