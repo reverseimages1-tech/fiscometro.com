@@ -1,22 +1,170 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
-/* Expose design tokens as Tailwind utilities: bg-bg, text-ink, border-border, ... */
+/* Expose design tokens as Tailwind utilities: bg-surface, text-ink, border-border, ... */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
   --color-success: var(--success);
   --color-error: var(--error);
   --color-warning: var(--warning);
+  --color-success-text: var(--success-text);
+  --color-error-text: var(--error-text);
+  --color-warning-text: var(--warning-text);
+  --color-seg-cognome: var(--seg-cognome);
+  --color-seg-nome: var(--seg-nome);
+  --color-seg-anno: var(--seg-anno);
+  --color-seg-mese: var(--seg-mese);
+  --color-seg-giorno: var(--seg-giorno);
+  --color-seg-comune: var(--seg-comune);
+  --color-seg-controllo: var(--seg-controllo);
+  --shadow-card: var(--shadow-card);
 }
 
-body {
-  background-color: var(--bg);
-  color: var(--ink);
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Radius: inputs 10px, cards 16px, pills 999px (spec §4) */
+  --radius-input: 10px;
+  --radius-card: 16px;
+
+  /* Widths: content 1120px, text column 720px, tool panel 640px */
+  --container-content: 1120px;
+  --container-text: 720px;
+  --container-tool: 640px;
+
+  --animate-cf-slot: cf-slot 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-toast: toast-in 180ms ease-out both;
+
+  @keyframes cf-slot {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Typography scale, mobile / desktop (spec §4) */
+  h1 {
+    font-size: 1.875rem;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    h2 {
+      font-size: 1.75rem;
+    }
+    h3 {
+      font-size: 1.25rem;
+    }
+  }
+
+  a {
+    color: var(--primary);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--primary-hover);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #0f172a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: only the result and its explanation (spec §6 #12) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
 }

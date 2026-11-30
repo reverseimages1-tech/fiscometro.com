@@ -1,16 +1,39 @@
-/* Design tokens (spec §4). Dark mode follows the system unless overridden via data-theme. */
+/*
+ * Design tokens (spec §4). Dark mode follows the system unless overridden via
+ * <html data-theme="light|dark"> (set by the header toggle).
+ *
+ * AA adjustments (see docs/decisions.md): light --muted is darker than the spec value
+ * (#64748B fails 4.5:1 on --bg), and *-text variants exist because --success/--warning
+ * are fine for fills and icons but below 4.5:1 as text on light backgrounds.
+ */
 :root {
   --bg: #f6f8fb;
   --surface: #ffffff;
   --ink: #0f172a;
-  --muted: #64748b;
+  --muted: #5b6b80;
   --border: #e2e8f0;
+  --border-strong: #7c8ba0;
   --primary: #0e5a8a;
   --primary-hover: #0b4870;
+  --on-primary: #ffffff;
   --accent: #f2a541;
   --success: #16a34a;
   --error: #dc2626;
   --warning: #d97706;
+  --success-text: #15803d;
+  --error-text: #c81e1e;
+  --warning-text: #b45309;
+
+  /* Codice fiscale breakdown: 7 segments, always with --ink text */
+  --seg-cognome: #dbeafe;
+  --seg-nome: #ede9fe;
+  --seg-anno: #ccfbf1;
+  --seg-mese: #fef3c7;
+  --seg-giorno: #ffe4e6;
+  --seg-comune: #e0e7ff;
+  --seg-controllo: #dcfce7;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
   color-scheme: light;
 }
 
@@ -21,11 +44,24 @@
     --ink: #e5e7eb;
     --muted: #94a3b8;
     --border: #1f2a44;
+    --border-strong: #5e7196;
     --primary: #4fa3d9;
     --primary-hover: #7bbce6;
+    --on-primary: #0b1220;
     --success: #22c55e;
     --error: #f87171;
     --warning: #fbbf24;
+    --success-text: #22c55e;
+    --error-text: #f87171;
+    --warning-text: #fbbf24;
+    --seg-cognome: #1e3a8a;
+    --seg-nome: #4c1d95;
+    --seg-anno: #134e4a;
+    --seg-mese: #78350f;
+    --seg-giorno: #881337;
+    --seg-comune: #312e81;
+    --seg-controllo: #14532d;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
     color-scheme: dark;
   }
 }
@@ -36,10 +72,23 @@
   --ink: #e5e7eb;
   --muted: #94a3b8;
   --border: #1f2a44;
+  --border-strong: #5e7196;
   --primary: #4fa3d9;
   --primary-hover: #7bbce6;
+  --on-primary: #0b1220;
   --success: #22c55e;
   --error: #f87171;
   --warning: #fbbf24;
+  --success-text: #22c55e;
+  --error-text: #f87171;
+  --warning-text: #fbbf24;
+  --seg-cognome: #1e3a8a;
+  --seg-nome: #4c1d95;
+  --seg-anno: #134e4a;
+  --seg-mese: #78350f;
+  --seg-giorno: #881337;
+  --seg-comune: #312e81;
+  --seg-controllo: #14532d;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
   color-scheme: dark;
 }
