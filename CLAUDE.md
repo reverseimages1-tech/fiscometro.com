@@ -42,6 +42,23 @@ infra/               Cloudflare deploy config (Sprint 6)
 
 `@fiscometro/calc-core` exports TypeScript source directly (no build step); Vite compiles it.
 
+## Design system (apps/web/src)
+
+- Tokens: `styles/tokens.css` (CSS variables, light/dark) mapped to Tailwind in `styles/global.css`
+  (`bg-surface`, `text-ink`, `text-muted`, `border-border-strong`, `bg-seg-*`...). Never use raw
+  hex colours or Tailwind palette colours in components; use tokens. Text colours for status:
+  `text-success-text` / `text-error-text` / `text-warning-text` (AA-safe).
+- Dark mode: `<html data-theme>` overrides the system; tokens handle it, no `dark:` variants.
+- Static UI = Astro components in `components/` (Header, Footer, Breadcrumbs, Accordion, SourceBox,
+  EditorBox, UpdatedBadge, AdSlot, RelatedTools). Interactive UI = Preact in `components/ui/`
+  (Button, TextInput, DateInput, SegmentedControl, Combobox, ResultCard, CFBreakdown, Toast),
+  used inside islands in `islands/`. Shared classes in `lib/ui.ts`.
+- Tool registry: `lib/tools.ts` drives menus, footer, search and related tools. Set `live: true`
+  when a tool page ships; non-live pages are never linked. Site constants: `lib/site.ts`.
+- Preview of everything: `/dev/components/` (noindex).
+- Tool panels above the fold must hydrate eagerly (`client:load`): a click before
+  `client:visible` hydration is lost.
+
 ## Commands
 
 ```
@@ -51,10 +68,13 @@ pnpm typecheck   # astro check + tsc
 pnpm lint        # ESLint + Prettier check
 pnpm format      # Prettier write
 pnpm build       # static build -> apps/web/dist
-pnpm check       # lint + typecheck + test + build (same as CI)
+pnpm budget      # per-page JS/CSS gzip budget on the build (fails over 50/30 KB)
+pnpm test:e2e    # Playwright e2e + axe on the build (run `pnpm build` first)
+pnpm check       # everything above, same as CI
 ```
 
-`pnpm lhci` (Lighthouse CI) and Playwright e2e are added when the first tool UI ships (Sprint 3).
+First run of e2e on a new machine: `pnpm --filter @fiscometro/web exec playwright install chromium`.
+`pnpm lhci` (Lighthouse CI) is added when the first tool UI ships (Sprint 3).
 
 ## Workflow
 
