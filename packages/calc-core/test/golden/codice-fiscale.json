@@ -486,6 +486,15 @@
       "codiceLuogo": "Z404",
       "expected": "BRWLVO05D55Z404S",
       "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ivanova",
+      "nome": "Olga",
+      "sesso": "F",
+      "dataNascita": "1985-03-10",
+      "codiceLuogo": "Z135",
+      "expected": "VNVLGO85C50Z135T",
+      "source": "hand-derived (DM 23/12/1976 rules); ceased state Z135 per ISTAT Elenco Paesi esteri cessati"
     }
   ]
 }

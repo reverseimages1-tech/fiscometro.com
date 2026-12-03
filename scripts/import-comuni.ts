@@ -1,8 +1,8 @@
 // ANPR archivio comuni (all comuni since 1861, with validity periods) + ISTAT current list
 // (official names and regions) → packages/data/comuni.json. Run: pnpm data:import
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { RAW_DIR, SOURCES } from './fetch-data.ts';
+import { SOURCES, readRaw } from './fetch-data.ts';
 import { readFirstSheet, toRecords } from './lib/xlsx.ts';
 import { isoDate, jsonLines, parseCsv, titleCaseIt } from './lib/text.ts';
 import type { ComuneRecord } from '../packages/data/src/types.ts';
@@ -14,11 +14,11 @@ const dayBefore = (iso: string) =>
 
 export function importComuni(): { records: ComuneRecord[]; istatActive: number } {
   // ISTAT: current comuni with properly cased names and region names.
-  const istat = toRecords(readFirstSheet(readFileSync(join(RAW_DIR, SOURCES.istatComuni.file))));
+  const istat = toRecords(readFirstSheet(readRaw(SOURCES.istatComuni)));
   const istatByCode = new Map(istat.map((r) => [r['Codice Catastale del Comune'] as string, r]));
   const regionById = new Map(istat.map((r) => [r['Codice Regione'], r['Denominazione Regione']]));
 
-  const [header = [], ...rows] = parseCsv(readFileSync(join(RAW_DIR, SOURCES.comuni.file), 'utf8'));
+  const [header = [], ...rows] = parseCsv(readRaw(SOURCES.comuni).toString('utf8'));
   const col = (name: string) => {
     const i = header.indexOf(name);
     if (i < 0) throw new Error(`ANPR CSV: missing column ${name}`);

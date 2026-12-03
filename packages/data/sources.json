@@ -20,12 +20,19 @@
       "lastModified": "Fri, 12 Jan 2024 09:21:46 GMT",
       "sha256": "9a1843f89ad6a0f6809bee93150c2c8f4a1d92130eddfdd03657b270614b4ed6",
       "fetchedAt": "2026-12-03"
+    },
+    "statiCessati": {
+      "url": "https://www.comune.venezia.it/sites/comune.venezia.it/files/documenti/amministrazione_trasparente/servizi_al_cittadino/Elenco_Paesi_esteri_cessati.pdf",
+      "page": "https://www.istat.it/en/classification/codes-of-foreign-territorial-units/",
+      "lastModified": null,
+      "sha256": "886d2fd452cb4da7b10f668b64ac3770dfe8a5b2d11feea8bc521386178105ce",
+      "fetchedAt": "2026-12-03"
     }
   },
   "counts": {
     "comuniRecords": 11713,
     "comuniActive": 7894,
     "istatComuniActive": 7894,
-    "statiEsteri": 197
+    "statiEsteri": 203
   }
 }

@@ -28,5 +28,10 @@ export interface StatoEsteroRecord {
   iso3: string | null;
   tipo: 'stato' | 'territorio' | 'altro';
   validFrom: string;
+  /** null = still exists. For ceased states: 31 December of the year it ceased (ISTAT gives the year only). */
   validTo: string | null;
+  /** Ceased states only: the states that replaced it (e.g. Unione Sovietica → Ucraina, ...). */
+  successors: string[] | null;
+  /** anpr = ANPR Tabella 2; istat-cessati = ISTAT "Elenco dei Paesi esteri cessati". */
+  source: 'anpr' | 'istat-cessati';
 }

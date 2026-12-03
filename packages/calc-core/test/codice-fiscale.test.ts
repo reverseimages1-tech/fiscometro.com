@@ -21,7 +21,7 @@ function parseIso(iso: string): DateParts {
   return { year, month, day };
 }
 
-describe('golden cases (54)', () => {
+describe('golden cases', () => {
   it('has at least 50 cases', () => {
     expect(golden.cases.length).toBeGreaterThanOrEqual(50);
   });

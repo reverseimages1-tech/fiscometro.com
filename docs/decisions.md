@@ -11,16 +11,27 @@ Decisions that change or refine `docs/spec.md`. Newest first.
   regions and the count cross-check (ANPR and ISTAT both list 7,894 active comuni).
   ANPR's archive replaces "ISTAT SITUAS + ANPR docs" from spec §8: one file covers current
   and soppressi comuni with their dates.
-- **Gap, open:** the ANPR stati esteri table has no ceased states (Jugoslavia, URSS,
-  Cecoslovacchia…). They are not added from memory (no guessed values); an official source is
-  needed (candidate: ISTAT "Elenco delle variazioni dal 1990").
+- **Ceased foreign states (gap closed 2026-12-04):** the ANPR table has none, and ISTAT's own
+  download links on its foreign-units page return 404. Source used: ISTAT "Elenco dei Paesi
+  esteri cessati" (2018; Z codes credited to the Agenzia delle Entrate), as republished by the
+  Comune di Venezia (PDF, Last-Modified 8 Nov 2019, SHA-256 `886d2fd4…105ce`). That server blocks
+  scripts, so the editor saves it into `data-raw/` by hand (`manual: true` in fetch-data.ts);
+  the import parses it with poppler's `pdftotext -raw` and refuses non-PDF files.
+  Result: 6 states with a Z code: Z250 Yemen del Sud, Z111 Repubblica Democratica Tedesca
+  (1990), Z135 Unione Sovietica (1991), Z105 Cecoslovacchia (1992), Z118 Jugoslavia (2003),
+  Z157 Serbia e Montenegro (2006), each with its successor states. Yemen del Nord, Repubblica
+  Federale Tedesca and Antille olandesi have no Z code ("n.d.") and are skipped.
+  ISTAT gives only the year of cessation: `validTo` = 31 December of that year; `validFrom` =
+  1 January of the creation year when the list shows it (Serbia e Montenegro, 2003), else
+  1900-01-01 as ANPR does. Z codes are never reused, so lookups by code are exact.
 - **D588** is given to both Filago and Marne in 1861–1928 in the ANPR archive. Kept as in the
   source; `PlaceLookup.byCode` returns both (`alsoValid`) so the UI can show the ambiguity.
 - No xlsx library: `scripts/lib/xlsx.ts` reads the two simple sheets with `node:zlib`.
   Scripts run with Node's built-in TypeScript stripping (`node scripts/x.ts`), no `tsx`.
-- **Golden tests:** 54 cases. 3 full codes are published (en.wikipedia.org: Moretti, Miller;
+- **Golden tests:** 55 cases. 3 full codes are published (en.wikipedia.org: Moretti, Miller;
   RSSMRA85T10A562S), plus 9 published partial name codes and the it.wikipedia W/Y check-char
-  weakness. The other 51 have their first 15 characters derived by hand; check characters come
+  weakness. The other 52 (including one born in the USSR, Z135) have their first 15
+  characters derived by hand; check characters come
   from an independent reference implementation (`test/reference-check-char.ts`) that
   reproduces the published codes. Hand derivation and engine disagreed once ("Niccolò":
   4 consonants → NCL, not NCC): the hand value was wrong and was corrected.

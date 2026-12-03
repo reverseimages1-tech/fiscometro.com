@@ -86,6 +86,32 @@ describe('stati-esteri.json', () => {
   ])('%s = %s', (code, name) => {
     expect(STATI_ESTERI.find((s) => s.code === code)?.name).toBe(name);
   });
+
+  it('includes the 6 ceased states with a Z code (ISTAT Elenco Paesi esteri cessati)', () => {
+    const ceased = STATI_ESTERI.filter((s) => s.source === 'istat-cessati').map((s) => [
+      s.code,
+      s.name,
+      s.validTo,
+    ]);
+    expect(ceased.sort()).toEqual([
+      ['Z105', 'Cecoslovacchia', '1992-12-31'],
+      ['Z111', 'Repubblica Democratica Tedesca', '1990-12-31'],
+      ['Z118', 'Repubblica Socialista Federale di Jugoslavia', '2003-12-31'],
+      ['Z135', 'Unione Sovietica', '1991-12-31'],
+      ['Z157', 'Serbia e Montenegro', '2006-12-31'],
+      ['Z250', 'Yemen del Sud', '1990-12-31'],
+    ]);
+  });
+
+  it('ceased states list their successors; current states have none', () => {
+    const urss = STATI_ESTERI.find((s) => s.code === 'Z135');
+    expect(urss?.successors).toHaveLength(15);
+    expect(urss?.successors).toContain('Ucraina');
+    expect(STATI_ESTERI.find((s) => s.code === 'Z157')?.validFrom).toBe('2003-01-01');
+    expect(
+      STATI_ESTERI.filter((s) => s.source === 'anpr').every((s) => s.successors === null),
+    ).toBe(true);
+  });
 });
 
 describe('place lookup by birth date (comuni storici, spec §17 #2)', () => {
@@ -99,6 +125,21 @@ describe('place lookup by birth date (comuni storici, spec §17 #2)', () => {
       validAtDate: true,
     });
     expect(lookup.byCode('M297', on(1980))?.validAtDate).toBe(false);
+  });
+
+  it('decodes a codice fiscale of someone born in the USSR', () => {
+    const decoded = decodeCodiceFiscale('VNVLGO85C50Z135T', { year: 2026, month: 12, day: 4 });
+    if (!decoded.ok) throw new Error(decoded.error);
+    expect(lookup.byCode(decoded.value.codiceLuogo, decoded.value.dataNascita)).toMatchObject({
+      place: { name: 'Unione Sovietica', kind: 'estero' },
+      validAtDate: true,
+    });
+    // After 1991 the code is no longer valid for a new birth, but it is still recognised.
+    expect(lookup.byCode('Z135', on(1995))).toMatchObject({
+      place: { name: 'Unione Sovietica' },
+      validAtDate: false,
+    });
+    expect(lookup.search('jugoslavia', { kind: 'estero', limit: 1 })[0]?.place.code).toBe('Z118');
   });
 
   it('Borgo Panigale (B027) existed until 1937', () => {
