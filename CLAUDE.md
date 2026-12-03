@@ -71,7 +71,19 @@ pnpm build       # static build -> apps/web/dist
 pnpm budget      # per-page JS/CSS gzip budget on the build (fails over 50/30 KB)
 pnpm test:e2e    # Playwright e2e + axe on the build (run `pnpm build` first)
 pnpm check       # everything above, same as CI
+pnpm data:fetch  # download official ANPR/ISTAT files into data-raw/ (git-ignored)
+pnpm data:import # regenerate packages/data/*.json from data-raw/ (never edit them by hand)
 ```
+
+Scripts in `scripts/` are TypeScript run directly by Node (type stripping): use `.ts` in
+relative imports and `import type` for types.
+
+## Codice fiscale engine (packages/calc-core/src/codice-fiscale)
+
+`computeCodiceFiscale`, `decodeCodiceFiscale` (inverso), `verifyCodiceFiscale`,
+`omocodiaVariants`; places by code + birth date via `createPlaceLookup(toPlaces())`
+(`@fiscometro/data`). Golden cases: `packages/calc-core/test/golden/codice-fiscale.json`;
+add a case for every bug or edge case found.
 
 First run of e2e on a new machine: `pnpm --filter @fiscometro/web exec playwright install chromium`.
 `pnpm lhci` (Lighthouse CI) is added when the first tool UI ships (Sprint 3).

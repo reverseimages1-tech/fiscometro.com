@@ -2,6 +2,33 @@
 
 Decisions that change or refine `docs/spec.md`. Newest first.
 
+## 2026-12-04: Sprint 2 data + codice fiscale engine
+
+- **Data sources** (downloaded by `pnpm data:fetch`, approved by the editor):
+  ANPR `ANPR_archivio_comuni.csv` (all comuni since 1861 with validity periods, updated
+  4 Jun 2026), ANPR `tabella_2_statiesteri.xlsx` (12 Jan 2024), and ISTAT
+  `Elenco-comuni-italiani.xlsx` (Feb 2026, spec §8 permalink) for official current names,
+  regions and the count cross-check (ANPR and ISTAT both list 7,894 active comuni).
+  ANPR's archive replaces "ISTAT SITUAS + ANPR docs" from spec §8: one file covers current
+  and soppressi comuni with their dates.
+- **Gap, open:** the ANPR stati esteri table has no ceased states (Jugoslavia, URSS,
+  Cecoslovacchia…). They are not added from memory (no guessed values); an official source is
+  needed (candidate: ISTAT "Elenco delle variazioni dal 1990").
+- **D588** is given to both Filago and Marne in 1861–1928 in the ANPR archive. Kept as in the
+  source; `PlaceLookup.byCode` returns both (`alsoValid`) so the UI can show the ambiguity.
+- No xlsx library: `scripts/lib/xlsx.ts` reads the two simple sheets with `node:zlib`.
+  Scripts run with Node's built-in TypeScript stripping (`node scripts/x.ts`), no `tsx`.
+- **Golden tests:** 54 cases. 3 full codes are published (en.wikipedia.org: Moretti, Miller;
+  RSSMRA85T10A562S), plus 9 published partial name codes and the it.wikipedia W/Y check-char
+  weakness. The other 51 have their first 15 characters derived by hand; check characters come
+  from an independent reference implementation (`test/reference-check-char.ts`) that
+  reproduces the published codes. Hand derivation and engine disagreed once ("Niccolò":
+  4 consonants → NCL, not NCC): the hand value was wrong and was corrected.
+- **Century rule (inverso):** YY > current YY → 19YY, else 20YY (spec §7.2), plus: if 20YY
+  would be a future date, use 19YY. `alternativeYear` carries the 100-years-older reading.
+- **Omocodia variants:** the 7 official progressive variants (rightmost digit first).
+- Data JSON is one record per line (readable diffs) and excluded from Prettier.
+
 ## 2026-11-30: Sprint 1 design system
 
 - **AA contrast fixes to spec §4 colours** (measured, WCAG 4.5:1 for text, 3:1 for UI borders):
