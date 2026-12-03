@@ -1,0 +1,58 @@
+---
+title: 'Verifica codice fiscale: controllo formale gratuito'
+seoTitle: 'Verifica Codice Fiscale Online (Controllo Gratis)'
+description: 'Controlla se un codice fiscale è formalmente corretto e se corrisponde ai dati anagrafici. Gratis, nessun dato salvato.'
+intro: 'Controlla in un attimo se un codice fiscale è scritto correttamente e, se vuoi, se corrisponde a nome, cognome, data e luogo di nascita.'
+primaryKeyword: 'verifica codice fiscale'
+secondaryKeywords:
+  ['controllo codice fiscale', 'codice fiscale valido', 'verificare codice fiscale']
+category: 'codice-fiscale'
+tool: 'VerificaCodiceFiscale'
+related: ['codice-fiscale-inverso', 'calcolo-codice-fiscale', 'codice-fiscale-estero']
+editor: 'Muhammad Tariq'
+aiAssisted: true
+factCheckedAt: null
+updatedAt: 2026-12-04
+sources:
+  - label: 'Agenzia delle Entrate – Verifica codice fiscale'
+    url: 'https://www.agenziaentrate.gov.it/portale/verifica-codice-fiscale'
+  - label: 'Agenzia delle Entrate – Servizio per verificare la correttezza formale del codice fiscale'
+    url: 'https://www.agenziaentrate.gov.it/portale/servizio-per-verificare-la-correttezza-formale-del-codice-fiscale-cittadini'
+  - label: 'Agenzia delle Entrate – Codice fiscale e tessera sanitaria: risposte alle domande più frequenti'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/risposte-alle-domande-piu-frequenti-cittadini'
+faq:
+  - q: 'Questa verifica dice se il codice esiste davvero?'
+    a: 'No. Controlliamo che il codice sia scritto secondo le regole e, se li inserisci, che corrisponda ai dati anagrafici. Se un codice è stato davvero assegnato lo può dire solo l’Agenzia delle Entrate, con il suo servizio gratuito di verifica, che risponde «Codice fiscale valido» per i codici presenti nell’Anagrafe Tributaria.'
+  - q: 'Il codice è corretto ma non corrisponde ai miei dati: perché?'
+    a: 'Controlla prima i dati inseriti. Se sono giusti, il codice potrebbe essere omocodico: in quel caso l’Agenzia delle Entrate assegna un codice diverso da quello calcolato. Lo strumento tiene conto di questo caso quando confronta i dati.'
+  - q: 'Devo inserire tutti i dati per il confronto?'
+    a: 'No. Puoi compilare solo i campi che vuoi controllare, per esempio solo la data di nascita. Gli altri restano «non indicati».'
+  - q: 'I dati che inserisco vengono salvati?'
+    a: 'No. La verifica avviene nel tuo browser e i dati non vengono inviati a nessun server.'
+  - q: 'Cosa faccio se sulla tessera sanitaria ci sono dati sbagliati?'
+    a: 'L’Agenzia delle Entrate indica che chi è iscritto in ANPR deve rivolgersi al proprio comune di residenza; chi non è iscritto in ANPR può chiedere la correzione a un ufficio dell’Agenzia, con un documento di identità valido.'
+changelog:
+  - date: 2026-12-04
+    note: 'Prima pubblicazione: verifica formale, confronto con i dati e correttore.'
+---
+
+import { MARIO_ROSSI as M, WRONG_CHECK as W } from '../../lib/examples';
+
+## Cosa controlla la verifica
+
+La verifica è **formale**: controlla che il codice rispetti le regole con cui si costruisce, senza consultare archivi esterni.
+
+1. **Lunghezza e posizione dei caratteri**: 16 caratteri, con lettere e cifre al posto giusto. Sono ammesse le lettere che sostituiscono le cifre nei codici omocodici.
+2. **Data di nascita**: mese e giorno devono formare una data esistente, per esempio niente 31 aprile.
+3. **Carattere di controllo**: l’ultimo carattere deve corrispondere a quello calcolato dai primi 15.
+4. **Confronto con i dati** (facoltativo): cognome, nome, sesso, data e luogo di nascita devono produrre lo stesso codice.
+
+## Esempio pratico
+
+Il codice <span class="cf">{W}</span> sembra giusto, ma l’ultimo carattere non torna: calcolato dai primi 15 dovrebbe essere **{M.parts.controllo}**. Il codice corretto è quindi <span class="cf">{M.code}</span>. Lo strumento lo segnala e propone la correzione.
+
+## Verifica formale e verifica dell’Agenzia delle Entrate
+
+Un codice può essere formalmente corretto senza essere mai stato assegnato a nessuno. Per sapere se un codice esiste davvero nell’Anagrafe Tributaria e se corrisponde ai dati di una persona, usa il [servizio di verifica dell’Agenzia delle Entrate](https://www.agenziaentrate.gov.it/portale/verifica-codice-fiscale): risponde «Codice fiscale valido» se il codice è registrato e «Dati validi» se i dati corrispondono.
+
+L’Agenzia ha anche un servizio che controlla solo la correttezza formale. Nella sua versione più recente segnala pure i caratteri speciali non ammessi, come le lettere accentate.

@@ -1,0 +1,71 @@
+---
+title: 'Codice fiscale del neonato: calcolo e come si ottiene'
+seoTitle: 'Codice Fiscale Neonato: Calcolo e Attribuzione'
+description: 'Calcola il codice fiscale del tuo bambino e scopri chi lo assegna: il comune alla registrazione della nascita, o l’Agenzia delle Entrate su richiesta.'
+intro: 'Calcola il codice fiscale del bambino con i dati della nascita. Quello ufficiale lo assegna il comune quando registra la nascita.'
+primaryKeyword: 'codice fiscale neonato'
+secondaryKeywords:
+  ['codice fiscale bambino', 'calcolo codice fiscale neonato', 'tessera sanitaria neonato']
+category: 'codice-fiscale'
+tool: 'CodiceFiscaleCalcolo'
+toolMode: 'neonato'
+related: ['calcolo-codice-fiscale', 'verifica-codice-fiscale', 'codice-fiscale-inverso']
+editor: 'Muhammad Tariq'
+aiAssisted: true
+factCheckedAt: null
+updatedAt: 2026-12-04
+sources:
+  - label: 'Agenzia delle Entrate – Il codice fiscale: che cos’è e come si ottiene'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/che-cos-cittadini'
+  - label: 'Agenzia delle Entrate – Codice fiscale, tessera sanitaria, partita Iva'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-tessera-sanitaria-partita-iva'
+  - label: 'ANPR – Tabelle di decodifica (archivio dei comuni)'
+    url: 'https://www.anagrafenazionale.interno.it/area-tecnica/tabelle-di-decodifica/'
+faq:
+  - q: 'Chi assegna il codice fiscale al neonato?'
+    a: 'Il comune, quando iscrive per la prima volta il bambino nell’Anagrafe nazionale della popolazione residente (ANPR), dopo la dichiarazione di nascita dei genitori.'
+  - q: 'Dove si fa la dichiarazione di nascita?'
+    a: 'Secondo l’Agenzia delle Entrate, presso la Direzione sanitaria dell’ospedale in cui è nato il bambino oppure direttamente in comune.'
+  - q: 'Il comune non ha ancora assegnato il codice: cosa posso fare?'
+    a: 'I genitori possono chiederlo online, nell’area riservata del sito dell’Agenzia delle Entrate, con il servizio «Richiesta di attribuzione del codice fiscale al neonato», allegando la dichiarazione o il certificato di nascita. Il certificato di attribuzione arriva nell’area riservata.'
+  - q: 'Quando arriva la tessera sanitaria del bambino?'
+    a: 'L’Agenzia delle Entrate invia a casa una prima tessera sanitaria valida un anno. Quando i genitori scelgono il pediatra arriva una nuova tessera, valida sei anni.'
+  - q: 'Il codice calcolato qui è quello definitivo?'
+    a: 'È quello che si ottiene dalle regole di calcolo, ma l’unico codice valido è quello assegnato: in rari casi (omocodia) può essere diverso.'
+changelog:
+  - date: 2026-12-04
+    note: 'Prima pubblicazione.'
+---
+
+import { GIULIA_BIANCHI as G } from '../../lib/examples';
+
+## Come si calcola il codice fiscale del neonato
+
+Il calcolo è lo stesso di qualsiasi altro codice fiscale: tre lettere dal cognome, tre dal nome, anno, mese e giorno di nascita (più 40 per le bambine) e il codice del comune di nascita, seguiti dal carattere di controllo. Ti servono:
+
+1. **Cognome e nome** del bambino, scritti per intero come nella dichiarazione di nascita, anche se i nomi sono più di uno.
+2. **Sesso**.
+3. **Data di nascita**.
+4. **Comune di nascita**, cioè il comune in cui è nato, non quello di residenza.
+
+## Esempio pratico
+
+Una bambina di fantasia, **{G.nome} {G.cognome}**, nata a Milano il 15/03/2026:
+
+- {G.explain.cognome}
+- {G.explain.nome}
+- {G.explain.anno}
+- {G.explain.giorno}
+- {G.explain.comune}
+
+Codice risultante: <span class="cf">{G.code}</span>.
+
+## Chi assegna il codice ufficiale
+
+Dopo la nascita, i genitori fanno la **dichiarazione di nascita** in ospedale (alla Direzione sanitaria) o in comune. Il comune assegna il codice fiscale quando iscrive per la prima volta il bambino in ANPR, l’Anagrafe nazionale della popolazione residente.
+
+Se il comune non l’ha ancora fatto, i genitori possono chiedere il codice online all’Agenzia delle Entrate. Possono anche chiederlo via PEC a un ufficio dell’Agenzia, oppure di persona con il modello AA4/8, su appuntamento.
+
+## La tessera sanitaria del bambino
+
+L’Agenzia delle Entrate invia a casa una **prima tessera sanitaria valida un anno**, che riporta anche il codice fiscale. Quando i genitori scelgono il pediatra arriva una nuova tessera valida sei anni.

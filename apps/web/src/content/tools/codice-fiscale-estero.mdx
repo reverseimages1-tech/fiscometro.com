@@ -1,0 +1,77 @@
+---
+title: 'Codice fiscale per nati all’estero: calcolo e codici degli Stati'
+seoTitle: 'Codice Fiscale per Nati all’Estero e Stranieri'
+description: 'Calcola il codice fiscale di chi è nato all’estero: codice dello Stato (Z…), Stati non più esistenti come l’URSS e come si ottiene il codice in Italia.'
+intro: 'Per chi è nato fuori dall’Italia il codice fiscale usa, al posto del comune, il codice dello Stato estero di nascita, che comincia con la lettera Z.'
+primaryKeyword: 'codice fiscale estero'
+secondaryKeywords:
+  [
+    'codice fiscale stranieri',
+    'codice fiscale nato all estero',
+    'codici stati esteri codice fiscale',
+  ]
+category: 'codice-fiscale'
+tool: 'CodiceFiscaleCalcolo'
+toolMode: 'estero'
+related: ['calcolo-codice-fiscale', 'codice-fiscale-inverso', 'verifica-codice-fiscale']
+editor: 'Muhammad Tariq'
+aiAssisted: true
+factCheckedAt: null
+updatedAt: 2026-12-04
+sources:
+  - label: 'Agenzia delle Entrate – Il codice fiscale: che cos’è e come si ottiene'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/che-cos-cittadini'
+  - label: 'Agenzia delle Entrate – Codice fiscale e tessera sanitaria: risposte alle domande più frequenti'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/risposte-alle-domande-piu-frequenti-cittadini'
+  - label: 'ANPR – Tabelle di decodifica (Tabella 2, Stati esteri)'
+    url: 'https://www.anagrafenazionale.interno.it/area-tecnica/tabelle-di-decodifica/'
+  - label: 'ISTAT – Codici delle unità territoriali estere (Paesi esteri cessati)'
+    url: 'https://www.istat.it/en/classification/codes-of-foreign-territorial-units/'
+faq:
+  - q: 'Come ottiene il codice fiscale un cittadino extracomunitario?'
+    a: 'Secondo l’Agenzia delle Entrate, glielo attribuisce lo Sportello unico per l’immigrazione quando presenta la domanda di ingresso per lavoro o ricongiungimento familiare, oppure la Questura quando chiede il permesso di soggiorno. In questi casi non serve andare all’Agenzia.'
+  - q: 'E un cittadino dell’Unione europea?'
+    a: 'Può chiederlo in un qualsiasi ufficio dell’Agenzia delle Entrate, su appuntamento, con il modello AA4/8 e un passaporto o una carta d’identità validi.'
+  - q: 'Vivo all’estero: dove chiedo il codice fiscale?'
+    a: 'Chi risiede all’estero può chiederlo alla rappresentanza diplomatico-consolare italiana del Paese in cui vive.'
+  - q: 'Sono nato in un Paese che oggi non esiste più: quale codice uso?'
+    a: 'Il codice dello Stato com’era quando sei nato: per esempio l’Unione Sovietica ha il codice Z135. Nell’elenco li trovi con la scritta «non più esistente»; i dati vengono dall’elenco ISTAT dei Paesi esteri cessati.'
+  - q: 'Che cos’è il codice fiscale provvisorio?'
+    a: 'In casi eccezionali, per esempio quando si sospetta un’omocodia, il Ministero dell’Interno può attribuire a un cittadino straniero un codice provvisorio numerico. La persona viene poi invitata a rivolgersi a un ufficio dell’Agenzia delle Entrate.'
+changelog:
+  - date: 2026-12-04
+    note: 'Prima pubblicazione, con gli Stati esteri cessati (fonte ISTAT).'
+---
+
+import { ANA_POPESCU as A, IVAN_PETROV as P } from '../../lib/examples';
+
+## Come cambia il codice per chi è nato all’estero
+
+Le prime 11 lettere e cifre si calcolano come per tutti: cognome, nome, anno, mese e giorno di nascita (più 40 per le donne). Cambia solo la parte del luogo, dal 12° al 15° carattere: al posto del codice del comune c’è il **codice dello Stato estero**, formato dalla lettera Z e da tre cifre. L’Agenzia delle Entrate lo indica come «codice del Comune o dello Stato estero».
+
+Nel calcolatore qui sopra l’opzione «Nato all’estero?» è già attiva: cerca lo Stato di nascita per nome.
+
+## Esempio pratico
+
+Una persona di fantasia, **{A.nome} {A.cognome}**, nata in Romania il 03/05/1990:
+
+- {A.explain.cognome}
+- {A.explain.nome}
+- {A.explain.giorno}
+- {A.explain.comune}
+
+Codice risultante: <span class="cf">{A.code}</span>.
+
+## Stati che non esistono più
+
+Per chi è nato in uno Stato poi scomparso si usa il codice di quello Stato. Abbiamo inserito i sei Stati cessati che hanno un codice nell’elenco ISTAT dei Paesi esteri cessati: Unione Sovietica (Z135), Jugoslavia (Z118), Cecoslovacchia (Z105), Repubblica Democratica Tedesca (Z111), Serbia e Montenegro (Z157) e Yemen del Sud (Z250).
+
+Per esempio, {P.nome} {P.cognome}, nato in Unione Sovietica il 02/11/1978, ha il codice <span class="cf">{P.code}</span>, con <span class="cf">Z135</span> come luogo di nascita.
+
+## Come si ottiene il codice in Italia
+
+Il calcolo serve a capire il codice, ma il codice valido è solo quello rilasciato dalle autorità italiane:
+
+- **Cittadini extracomunitari**: lo attribuisce lo Sportello unico per l’immigrazione o la Questura, durante le pratiche di ingresso o per il permesso di soggiorno.
+- **Cittadini dell’Unione europea**: lo chiedono a un ufficio dell’Agenzia delle Entrate con il modello AA4/8.
+- **Chi vive all’estero**: può chiederlo al consolato italiano del Paese di residenza.

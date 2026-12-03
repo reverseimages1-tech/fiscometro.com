@@ -1,0 +1,109 @@
+---
+title: 'Calcolo codice fiscale online, gratis e istantaneo'
+seoTitle: 'Calcolo Codice Fiscale Online Gratis – Fiscometro'
+description: 'Calcola il codice fiscale in pochi secondi, gratis: i dati restano nel tuo browser. Con la spiegazione di ogni carattere e dei casi particolari.'
+intro: 'Inserisci cognome, nome, sesso, data e luogo di nascita: il codice fiscale compare mentre scrivi, con la spiegazione di ogni carattere.'
+primaryKeyword: 'calcolo codice fiscale'
+secondaryKeywords:
+  ['calcola codice fiscale', 'codice fiscale online', 'come si calcola il codice fiscale']
+category: 'codice-fiscale'
+tool: 'CodiceFiscaleCalcolo'
+related:
+  [
+    'codice-fiscale-inverso',
+    'verifica-codice-fiscale',
+    'codice-fiscale-estero',
+    'codice-fiscale-neonato',
+  ]
+editor: 'Muhammad Tariq'
+aiAssisted: true
+factCheckedAt: null
+updatedAt: 2026-12-04
+sources:
+  - label: 'Agenzia delle Entrate – Il codice fiscale: che cos’è e come si ottiene'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/che-cos-cittadini'
+  - label: 'Agenzia delle Entrate – Codice fiscale e tessera sanitaria: risposte alle domande più frequenti'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/risposte-alle-domande-piu-frequenti-cittadini'
+  - label: 'ANPR – Tabelle di decodifica (archivio dei comuni e Stati esteri)'
+    url: 'https://www.anagrafenazionale.interno.it/area-tecnica/tabelle-di-decodifica/'
+  - label: 'ISTAT – Elenco dei comuni italiani'
+    url: 'https://www.istat.it/it/archivio/6789'
+faq:
+  - q: 'Il codice calcolato qui è valido per documenti e contratti?'
+    a: 'No. L’Agenzia delle Entrate precisa che l’unico codice fiscale valido è quello che rilascia lei e che i codici calcolati con applicazioni pubblicate sui siti web non hanno valore. Usa il calcolo per controllare o capire il tuo codice; per i documenti usa quello della tessera sanitaria o del tesserino.'
+  - q: 'Perché il mio codice è diverso da quello calcolato?'
+    a: 'Il motivo più comune è l’omocodia: se i dati di due persone generano lo stesso codice, l’Agenzia delle Entrate assegna loro un nuovo codice, calcolato da quello di partenza. Controlla anche di aver scritto per intero nome e cognome e di aver scelto il comune giusto.'
+  - q: 'Come si scrivono nomi doppi, apostrofi e accenti?'
+    a: 'Scrivi nome e cognome come sui documenti. Il calcolo ignora spazi, apostrofi e trattini e toglie gli accenti: D’Amico diventa DAMICO e Niccolò diventa NICCOLO.'
+  - q: 'Il mio comune non esiste più: come faccio?'
+    a: 'Cercalo comunque: l’elenco comprende anche i comuni soppressi dal 1861, con il codice che avevano alla tua data di nascita (archivio ANPR). Accanto al nome compare la scritta «soppresso».'
+  - q: 'I miei dati vengono salvati?'
+    a: 'No. Il calcolo avviene nel tuo browser e i dati non vengono inviati a nessun server. Gli ultimi 5 calcoli restano solo su questo dispositivo, nella sezione Recenti, e puoi cancellarli quando vuoi.'
+  - q: 'Dal codice fiscale si può risalire al nome?'
+    a: 'No. Il codice contiene solo alcune lettere di cognome e nome. Con il codice fiscale inverso puoi però ricavare sesso, data e luogo di nascita.'
+changelog:
+  - date: 2026-12-04
+    note: 'Prima pubblicazione: calcolo, spiegazione dei caratteri, comuni soppressi e Stati esteri cessati.'
+---
+
+import { MARIO_ROSSI as M } from '../../lib/examples';
+
+## Come si calcola il codice fiscale
+
+Il codice fiscale delle persone fisiche ha **16 caratteri**, lettere e cifre, ricavati da cognome, nome, sesso, data e luogo di nascita. L’Agenzia delle Entrate lo descrive così:
+
+<div class="table-scroll" role="region" aria-label="Composizione del codice fiscale" tabindex="0">
+
+| Caratteri | Da dove vengono                                                                           |
+| --------- | ----------------------------------------------------------------------------------------- |
+| 1–3       | Cognome: le consonanti, poi le vocali se non bastano; X se il cognome è troppo corto      |
+| 4–6       | Nome: come il cognome, ma se ci sono più di 3 consonanti si prendono la 1ª, la 3ª e la 4ª |
+| 7–8       | Le ultime due cifre dell’anno di nascita                                                  |
+| 9         | Una lettera per il mese di nascita                                                        |
+| 10–11     | Il giorno di nascita; per le donne si aggiunge 40                                         |
+| 12–15     | Il codice del comune di nascita o dello Stato estero                                      |
+| 16        | Un carattere di controllo, calcolato dagli altri 15                                       |
+
+</div>
+
+### Le lettere dei mesi
+
+<div class="table-scroll" role="region" aria-label="Lettere dei mesi" tabindex="0">
+
+| Gen | Feb | Mar | Apr | Mag | Giu | Lug | Ago | Set | Ott | Nov | Dic |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A   | B   | C   | D   | E   | H   | L   | M   | P   | R   | S   | T   |
+
+</div>
+
+## Esempio pratico
+
+Prendiamo una persona di fantasia: **{M.nome} {M.cognome}**, maschio, nato il 10/12/1985 a Roma. Il calcolo dà <span class="cf">{M.code}</span>:
+
+- {M.explain.cognome}
+- {M.explain.nome}
+- {M.explain.anno}
+- {M.explain.mese}
+- {M.explain.giorno}
+- {M.explain.comune}
+- {M.explain.controllo}
+
+Puoi rifare l’esempio nel calcolatore qui sopra con il pulsante «Prova con un esempio», poi premere **Spiega** e toccare ogni gruppo di caratteri.
+
+## Casi particolari
+
+### Omocodia
+
+Due persone possono avere dati che producono lo stesso codice. In questo caso l’Agenzia delle Entrate assegna a ciascuna un nuovo codice, calcolato da quello di partenza: alcune cifre diventano lettere. Per questo il codice ufficiale può essere diverso da quello calcolato. Con il [codice fiscale inverso](/codice-fiscale-inverso/) vedi se un codice è omocodico e qual è il suo codice di base.
+
+### Comuni soppressi o cambiati
+
+Il codice del luogo è quello del comune **alla data di nascita**. Alcuni comuni sono stati soppressi o uniti ad altri, e qualche codice è cambiato nel tempo: per esempio Fiumicino aveva il codice di Roma fino al 1992. Il calcolatore usa l’archivio storico dei comuni di ANPR, quindi mostra il codice giusto per la tua data.
+
+### Nati all’estero
+
+Chi è nato fuori dall’Italia ha, al posto del comune, il codice dello Stato estero, che comincia con Z. Trovi i dettagli nella pagina sul [codice fiscale per nati all’estero](/codice-fiscale-estero/).
+
+## Il codice calcolato vale come quello ufficiale?
+
+No. Il calcolo serve a capire e controllare il codice, ma l’unico codice fiscale valido è quello rilasciato dall’Agenzia delle Entrate, che trovi sulla tessera sanitaria o sul tesserino del codice fiscale. Per controllare se un codice è stato davvero assegnato puoi usare la [verifica del codice fiscale](/verifica-codice-fiscale/).

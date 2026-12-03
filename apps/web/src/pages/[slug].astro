@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ToolIsland from '../components/ToolIsland.astro';
+import { TOOLS } from '../lib/tools';
+
+// One route per tool page with content. The registry path must match, so a tool can never
+// end up with two URLs (spec §9: one canonical URL per tool).
+export const getStaticPaths = (async () => {
+  const entries = await getCollection('tools');
+  return entries
+    .filter((entry) => entry.id !== 'calcolo-codice-fiscale') // the homepage
+    .map((entry) => {
+      const tool = TOOLS.find((t) => t.slug === entry.id);
+      if (!tool || tool.path !== `/${entry.id}/` || !tool.live) {
+        throw new Error(`Content "${entry.id}" has no matching live tool at /${entry.id}/`);
+      }
+      return { params: { slug: entry.id }, props: { entry } };
+    });
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ToolLayout entry={entry}>
+  <ToolIsland slot="tool" entry={entry} />
+  <Content />
+</ToolLayout>

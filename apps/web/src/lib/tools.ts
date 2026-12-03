@@ -36,7 +36,7 @@ export const TOOLS: Tool[] = [
     description: 'Calcola il codice fiscale dai dati anagrafici.',
     category: 'codice-fiscale',
     keywords: ['calcola codice fiscale', 'cf', 'generatore codice fiscale'],
-    live: false,
+    live: true,
   },
   {
     slug: 'codice-fiscale-inverso',
@@ -45,7 +45,7 @@ export const TOOLS: Tool[] = [
     description: 'Scopri data, luogo di nascita e sesso da un codice fiscale.',
     category: 'codice-fiscale',
     keywords: ['decodifica codice fiscale', 'calcolo inverso'],
-    live: false,
+    live: true,
   },
   {
     slug: 'verifica-codice-fiscale',
@@ -54,7 +54,7 @@ export const TOOLS: Tool[] = [
     description: 'Controlla se un codice fiscale è formalmente corretto.',
     category: 'codice-fiscale',
     keywords: ['controllo codice fiscale', 'codice fiscale valido'],
-    live: false,
+    live: true,
   },
   {
     slug: 'codice-fiscale-estero',
@@ -63,7 +63,7 @@ export const TOOLS: Tool[] = [
     description: 'Il codice fiscale di chi è nato fuori dall’Italia.',
     category: 'codice-fiscale',
     keywords: ['stranieri', 'nato all estero', 'stato estero'],
-    live: false,
+    live: true,
   },
   {
     slug: 'codice-fiscale-neonato',
@@ -72,7 +72,7 @@ export const TOOLS: Tool[] = [
     description: 'Calcola il codice fiscale di un neonato.',
     category: 'codice-fiscale',
     keywords: ['bambino', 'nascita', 'figlio'],
-    live: false,
+    live: true,
   },
   {
     slug: 'codice-catastale',

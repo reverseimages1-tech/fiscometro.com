@@ -1,20 +1,66 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry, render } from 'astro:content';
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ToolIsland from '../components/ToolIsland.astro';
+import NavLink from '../components/NavLink.astro';
+import { CATEGORIES, toolsByCategory } from '../lib/tools';
+
+const entry = await getEntry('tools', 'calcolo-codice-fiscale');
+if (!entry) throw new Error('Missing content: calcolo-codice-fiscale');
+const { Content } = await render(entry);
 ---
 
-<BaseLayout
-  title="Fiscometro – Calcola il tuo fisco in un clic"
-  description="Calcolatori fiscali gratuiti: codice fiscale, IVA, TFR e tredicesima. Calcoli nel tuo browser, con fonti ufficiali e spiegazione passo per passo."
->
-  <div class="mx-auto max-w-text px-4 py-16 sm:py-24">
-    <h1>Calcola il tuo fisco in un clic.</h1>
-    <p class="mt-4 text-lg text-muted">
-      Stiamo preparando i primi strumenti: codice fiscale, IVA, TFR e tredicesima. Tutti gratuiti,
-      con la spiegazione di ogni passaggio.
-    </p>
-    <p class="mt-4">
-      I calcoli avvengono solo nel tuo browser: i dati che inserisci non vengono mai inviati né
-      salvati.
-    </p>
-  </div>
-</BaseLayout>
+<ToolLayout entry={entry} home>
+  <ToolIsland slot="tool" entry={entry} />
+
+  <Fragment slot="after-tool">
+    <ul
+      class="no-print mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink"
+      aria-label="Perché usare Fiscometro"
+    >
+      <li>
+        <span class="text-success" aria-hidden="true">
+          ✓
+        </span>{' '}
+        Gratis, senza registrazione
+      </li>
+      <li>
+        <span class="text-success" aria-hidden="true">
+          ✓
+        </span>{' '}
+        I dati restano nel tuo browser
+      </li>
+      <li>
+        <span class="text-success" aria-hidden="true">
+          ✓
+        </span>{' '}
+        Comuni aggiornati all’archivio ANPR (giugno 2026)
+      </li>
+    </ul>
+
+    <section aria-labelledby="tutti-gli-strumenti" class="no-print mt-12">
+      <h2 id="tutti-gli-strumenti">Tutti gli strumenti</h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        {CATEGORIES.map((cat) => (
+          <div class="rounded-card border border-border bg-surface p-5 shadow-card">
+            <h3>{cat.label}</h3>
+            <ul class="mt-3 space-y-2">
+              {toolsByCategory(cat.id).map((tool) => (
+                <li>
+                  <NavLink
+                    label={tool.name}
+                    path={tool.path}
+                    live={tool.live}
+                    class="text-[15px]"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </Fragment>
+
+  <Content />
+</ToolLayout>

@@ -1,0 +1,68 @@
+---
+title: 'Codice fiscale inverso: decodifica il codice fiscale'
+seoTitle: 'Codice Fiscale Inverso: Decodifica Online – Fiscometro'
+description: 'Inserisci il codice fiscale e scopri sesso, data e luogo di nascita, se è omocodico e se il carattere di controllo è giusto. Gratis e istantaneo.'
+intro: 'Il codice fiscale inverso ricava da un codice di 16 caratteri il sesso, la data e il luogo di nascita, e controlla l’ultimo carattere.'
+primaryKeyword: 'codice fiscale inverso'
+secondaryKeywords:
+  ['calcolo codice fiscale inverso', 'calcolo inverso codice fiscale', 'decodifica codice fiscale']
+category: 'codice-fiscale'
+tool: 'CodiceFiscaleInverso'
+related: ['verifica-codice-fiscale', 'calcolo-codice-fiscale', 'codice-fiscale-estero']
+editor: 'Muhammad Tariq'
+aiAssisted: true
+factCheckedAt: null
+updatedAt: 2026-12-04
+sources:
+  - label: 'Agenzia delle Entrate – Codice fiscale e tessera sanitaria: risposte alle domande più frequenti'
+    url: 'https://www.agenziaentrate.gov.it/portale/codice-fiscale-e-tessera-sanitaria/risposte-alle-domande-piu-frequenti-cittadini'
+  - label: 'ANPR – Tabelle di decodifica (archivio dei comuni e Stati esteri)'
+    url: 'https://www.anagrafenazionale.interno.it/area-tecnica/tabelle-di-decodifica/'
+  - label: 'ISTAT – Codici delle unità territoriali estere'
+    url: 'https://www.istat.it/en/classification/codes-of-foreign-territorial-units/'
+faq:
+  - q: 'Dal codice fiscale si può risalire al nome e al cognome?'
+    a: 'No. Il codice contiene solo tre lettere del cognome e tre del nome: molte persone diverse hanno le stesse lettere, quindi nome e cognome non si possono ricostruire.'
+  - q: 'Perché la data di nascita indica due anni possibili?'
+    a: 'Il codice contiene solo le ultime due cifre dell’anno. Di solito l’anno giusto è chiaro, ma lo stesso codice potrebbe appartenere anche a una persona nata 100 anni prima: per questo mostriamo anche l’alternativa.'
+  - q: 'Cosa vuol dire che il carattere di controllo non torna?'
+    a: 'L’ultimo carattere si calcola dagli altri 15. Se non corrisponde, nel codice c’è quasi sempre un errore di battitura: lo strumento ti propone le correzioni più probabili.'
+  - q: 'Che cos’è un codice omocodico?'
+    a: 'Quando i dati di due persone generano lo stesso codice, l’Agenzia delle Entrate assegna un nuovo codice calcolato da quello di partenza, in cui alcune cifre sono sostituite da lettere. Lo strumento riconosce queste lettere e mostra il codice di base.'
+  - q: 'Il luogo indicato è un comune che oggi non esiste: è un errore?'
+    a: 'Non per forza. Il codice riporta il comune com’era alla data di nascita. Usiamo l’archivio storico di ANPR, che comprende i comuni soppressi, e l’elenco ISTAT degli Stati esteri cessati, come l’Unione Sovietica.'
+changelog:
+  - date: 2026-12-04
+    note: 'Prima pubblicazione: decodifica, correttore e varianti per omocodia.'
+---
+
+import { MARIO_ROSSI as M, MARIO_DECODED as D } from '../../lib/examples';
+
+## Come funziona
+
+Il codice fiscale contiene, in forma abbreviata, alcuni dati anagrafici. Il calcolo inverso li rilegge carattere per carattere:
+
+1. **Caratteri 7–8**: le ultime due cifre dell’anno di nascita.
+2. **Carattere 9**: la lettera del mese (A = gennaio, B = febbraio, … T = dicembre).
+3. **Caratteri 10–11**: il giorno di nascita. Se il numero è maggiore di 40 la persona è una donna e il giorno vero è il numero meno 40.
+4. **Caratteri 12–15**: il codice del comune di nascita o, se comincia con Z, dello Stato estero. Lo cerchiamo negli elenchi ufficiali alla data di nascita.
+5. **Carattere 16**: il carattere di controllo. Lo ricalcoliamo dai primi 15 per scoprire eventuali errori.
+
+I primi sei caratteri vengono da cognome e nome, ma non permettono di risalire a loro.
+
+## Esempio pratico
+
+Prendiamo il codice <span class="cf">{M.code}</span> di una persona di fantasia:
+
+- **{D.sesso === 'M' ? 'Maschio' : 'Femmina'}**: il giorno è {M.parts.giorno}, minore di 41.
+- **Nato il {String(D.dataNascita.day).padStart(2, '0')}/{String(D.dataNascita.month).padStart(2, '0')}/{D.dataNascita.year}**: anno {M.parts.anno}, mese {M.parts.mese} (dicembre), giorno {M.parts.giorno}.
+- **Nato a {D.luogo}**: il codice {D.codiceLuogo} è il codice catastale del comune.
+- **Carattere di controllo {M.parts.controllo}**: corretto.
+
+## Il correttore
+
+Se il carattere di controllo non torna, il codice ha quasi sicuramente un errore di battitura. Lo strumento prova le correzioni più comuni: l’ultimo carattere sbagliato, due caratteri vicini invertiti oppure un solo carattere diverso. Ti propone solo codici formalmente corretti, il cui luogo di nascita esisteva davvero a quella data. Le lettere cambiate sono evidenziate.
+
+## Omocodia
+
+Se i dati di due persone producono lo stesso codice, l’Agenzia delle Entrate assegna a ciascuna un nuovo codice, calcolato da quello di partenza: alcune cifre vengono sostituite da lettere. Lo strumento riconosce queste lettere, mostra il codice di base e l’elenco delle varianti possibili.

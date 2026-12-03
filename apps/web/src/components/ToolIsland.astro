@@ -1,0 +1,41 @@
+---
+// Picks the tool island for a content entry. client:load: the tool is above the fold and a
+// click before hydration would be lost (see CLAUDE.md).
+import type { CollectionEntry } from 'astro:content';
+import CodiceFiscaleCalcolo from '../islands/CodiceFiscaleCalcolo';
+import CodiceFiscaleInverso from '../islands/CodiceFiscaleInverso';
+import VerificaCodiceFiscale from '../islands/VerificaCodiceFiscale';
+import { placesPayload } from '../lib/places-data';
+import { TOOLS } from '../lib/tools';
+
+interface Props {
+  entry: CollectionEntry<'tools'>;
+}
+
+const { entry } = Astro.props;
+const placesUrl = placesPayload().url;
+const linkTo = (slug: string, label: string) => {
+  const tool = TOOLS.find((t) => t.slug === slug && t.live);
+  return tool ? [{ label, href: tool.path }] : [];
+};
+const nextLinks = [
+  ...linkTo('verifica-codice-fiscale', 'Verifica il codice →'),
+  ...linkTo('codice-fiscale-inverso', 'Decodifica un codice fiscale →'),
+];
+---
+
+<link rel="prefetch" href={placesUrl} as="fetch" crossorigin="anonymous" />
+{entry.data.tool === 'CodiceFiscaleCalcolo' && (
+  <CodiceFiscaleCalcolo
+    client:load
+    placesUrl={placesUrl}
+    mode={entry.data.toolMode}
+    nextLinks={nextLinks}
+  />
+)}
+{entry.data.tool === 'CodiceFiscaleInverso' && (
+  <CodiceFiscaleInverso client:load placesUrl={placesUrl} />
+)}
+{entry.data.tool === 'VerificaCodiceFiscale' && (
+  <VerificaCodiceFiscale client:load placesUrl={placesUrl} />
+)}
