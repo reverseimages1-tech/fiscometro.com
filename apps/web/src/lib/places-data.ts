@@ -6,9 +6,9 @@ import type { CompactPlaces } from './places-client';
 
 const day = (iso: string | null) => (iso ? Number(iso.replaceAll('-', '')) : 0);
 
-let cached: { json: string; url: string } | undefined;
+let cached: { json: string; hash: string; url: string } | undefined;
 
-export function placesPayload(): { json: string; url: string } {
+export function placesPayload(): { json: string; hash: string; url: string } {
   if (cached) return cached;
   const payload: CompactPlaces = {
     v: 1,
@@ -31,6 +31,6 @@ export function placesPayload(): { json: string; url: string } {
   };
   const json = JSON.stringify(payload);
   const hash = createHash('sha256').update(json).digest('hex').slice(0, 10);
-  cached = { json, url: `/data/places-${hash}.json` };
+  cached = { json, hash, url: `/data/places-${hash}.json` };
   return cached;
 }

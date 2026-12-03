@@ -48,8 +48,8 @@ export function decodedExplanations(
   const place = lookup?.byCode(d.codiceLuogo, d.dataNascita)?.place;
   const day = d.sesso === 'F' ? d.dataNascita.day + 40 : d.dataNascita.day;
   return {
-    anno: `Anno di nascita che finisce con ${String(d.dataNascita.year % 100).padStart(2, '0')} (${d.dataNascita.year}${d.alternativeYear ? ` o ${d.alternativeYear}` : ''}).`,
-    mese: `${MONTHS[d.dataNascita.month - 1]}.`,
+    anno: `${d.code.slice(6, 8)}: anno di nascita che finisce con ${String(d.dataNascita.year % 100).padStart(2, '0')} (${d.dataNascita.year}${d.alternativeYear ? ` o ${d.alternativeYear}` : ''}).`,
+    mese: `${d.code[8]}: la lettera di ${MONTHS[d.dataNascita.month - 1]}, il mese di nascita.`,
     giorno:
       d.sesso === 'F'
         ? `${day}: più di 40, quindi femmina; giorno di nascita ${day} − 40 = ${d.dataNascita.day}.`

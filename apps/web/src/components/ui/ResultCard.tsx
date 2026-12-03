@@ -27,6 +27,33 @@ export interface ResultCardProps {
   onCopy?: () => void;
 }
 
+async function writeClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Fallback for browsers or in-app webviews that block the Clipboard API. */
+function copyWithSelection(text: string): boolean {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+  }
+}
+
 /**
  * Big result + Copia / Condividi / Spiega (spec §4, §6 #8).
  * Sharing sends the page URL only; user data never goes in a URL.
@@ -64,12 +91,11 @@ export function ResultCard({
 
   async function copy() {
     if (!value) return;
-    try {
-      await navigator.clipboard.writeText(value);
+    if ((await writeClipboard(value)) || copyWithSelection(value)) {
       toast.show('Copiato!');
       onCopy?.();
-    } catch {
-      toast.show('Copia non riuscita');
+    } else {
+      toast.show('Copia non riuscita: seleziona il codice e copialo a mano');
     }
   }
 

@@ -137,10 +137,19 @@ export function CFBreakdown({ code, explanations = {}, animate = true }: CFBreak
       >
         {current ? (
           <p>
-            <strong>
-              {current.label} ({chars.slice(current.start, current.end).replaceAll('_', '·')}):
-            </strong>{' '}
-            {explanations[current.key] ?? current.rule}
+            {/* Specific explanations already start with the characters ("55: …"). */}
+            {explanations[current.key] ? (
+              <>
+                <strong>{current.label}.</strong> {explanations[current.key]}
+              </>
+            ) : (
+              <>
+                <strong>
+                  {current.label} ({chars.slice(current.start, current.end).replaceAll('_', '·')}):
+                </strong>{' '}
+                {current.rule}
+              </>
+            )}
           </p>
         ) : (
           <p class="text-muted">Tocca un gruppo di caratteri per vedere da dove viene.</p>
