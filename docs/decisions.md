@@ -2,6 +2,35 @@
 
 Decisions that change or refine `docs/spec.md`. Newest first.
 
+## 2026-12-04: Sprint 3 codice fiscale tools
+
+- **5 tool pages live:** `/` (calcolo), `/codice-fiscale-inverso/`, `/verifica-codice-fiscale/`,
+  `/codice-fiscale-estero/`, `/codice-fiscale-neonato/`. Estero and neonato use the same
+  calculator island (`toolMode`) with their own content and intent (spec §20 doorway rule).
+- **Correttore and omocodia explorer** live on the inverso page (and the corrector on verifica)
+  instead of separate pages; the tool registry has no separate entries for them yet.
+- **Places data:** compact `/data/places-<hash>.json` (530 KB raw, ~100 KB brotli), prefetched,
+  parsed on first interaction, search index built on field focus, one index per kind.
+  First Lighthouse runs showed 2–3 s TBT when parsing/indexing on idle; now TBT ≈ 0.
+- **Result card:** PNG drawn on a canvas in the browser (`codice-fiscale.png`, no data in the
+  file name); "PDF" = the browser's print dialog with a print stylesheet (no PDF library).
+- **Recenti:** last 5 calculations in localStorage, with a visible "Cancella" and the note
+  "Salvati solo su questo dispositivo". The example button also saves (fictitious data).
+- **Ad slots not placed yet:** AdSlot reserves space but stays off the pages until Sprint 5
+  (CMP + AdSense); an empty "Pubblicità" box before then would look broken.
+- **Content:** written from official pages actually read (Agenzia delle Entrate: codice fiscale
+  "che cos'è", FAQ, verifica, correttezza formale; ANPR; ISTAT). `factCheckedAt` is null on all
+  pages, so the badge does not say "Fonti verificate" until the editor approves (spec §16).
+  Pages are 225–530 words of body text plus 180–275 words of FAQ (≈420–800 in total): below
+  the 800–1,500 target in spec §10; to extend after the editor's review.
+  To confirm by the editor: the omocodia substitution order (rightmost digit first) shown in the
+  explorer is from DM 23/12/1976 practice, not from a page we read.
+- **Links in text are underlined** (axe link-in-text-block, WCAG 1.4.1).
+- **Lighthouse CI** (`@lhci/cli`, spec §2) runs in CI, 3 runs per page, reports kept on disk
+  (not uploaded). Local scores swing with machine load: check `benchmarkIndex`.
+- **Git identity:** commits from now on use the reverseimages1-tech noreply email (repo-local
+  config). The first 13 commits keep the old email: the editor chose not to rewrite history.
+
 ## 2026-12-04: Sprint 2 data + codice fiscale engine
 
 - **Data sources** (downloaded by `pnpm data:fetch`, approved by the editor):

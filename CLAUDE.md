@@ -58,6 +58,14 @@ infra/               Cloudflare deploy config (Sprint 6)
 - Preview of everything: `/dev/components/` (noindex).
 - Tool panels above the fold must hydrate eagerly (`client:load`): a click before
   `client:visible` hydration is lost.
+- Tool pages: content in `src/content/tools/<slug>.mdx` (zod schema in `content.config.ts`:
+  sources, FAQ, editor, `factCheckedAt` stays null until the editor approves, changelog),
+  rendered by `layouts/ToolLayout.astro`; `components/ToolIsland.astro` picks the island.
+  Worked examples in content come from `lib/examples.ts` (computed by calc-core at build).
+- Places (comuni + Stati esteri) reach the browser as `/data/places-<hash>.json` (~100 KB br),
+  prefetched, parsed only on interaction (`usePlaces().ensure`), search index built on field
+  focus (`prepareSearch`). Never parse or index at page load: it costs Lighthouse TBT.
+- Links in text are underlined by default (WCAG 1.4.1); navigation/cards use `no-underline`.
 
 ## Commands
 
@@ -70,6 +78,7 @@ pnpm format      # Prettier write
 pnpm build       # static build -> apps/web/dist
 pnpm budget      # per-page JS/CSS gzip budget on the build (fails over 50/30 KB)
 pnpm test:e2e    # Playwright e2e + axe on the build (run `pnpm build` first)
+pnpm lhci        # Lighthouse CI, 95+ in all categories on every tool page (after build)
 pnpm check       # everything above, same as CI
 pnpm data:fetch  # download official ANPR/ISTAT files into data-raw/ (git-ignored)
 pnpm data:import # regenerate packages/data/*.json from data-raw/ (never edit them by hand)
@@ -86,7 +95,8 @@ relative imports and `import type` for types.
 add a case for every bug or edge case found.
 
 First run of e2e on a new machine: `pnpm --filter @fiscometro/web exec playwright install chromium`.
-`pnpm lhci` (Lighthouse CI) is added when the first tool UI ships (Sprint 3).
+Only one `astro preview` can run at a time: stop other previews before `pnpm test:e2e`.
+Lighthouse scores are unreliable on a busy machine (check `benchmarkIndex` in the report).
 
 ## Workflow
 
