@@ -12,9 +12,12 @@ export {
   type Sesso,
 } from './encode';
 export {
+  CF_CHAR_KINDS,
   CF_PATTERN,
   cleanCode,
   decodeCodiceFiscale,
+  firstFormatError,
+  type CharKind,
   type DecodeError,
   type DecodeResult,
   type DecodedCodiceFiscale,
@@ -27,3 +30,5 @@ export {
   type VerifyResult,
 } from './verify';
 export { computeCheckChar, MONTH_CODES, OMOCODIA_LETTERS, OMOCODIA_POSITIONS } from './tables';
+export { suggestCorrections, type Correction } from './correct';
+export { explainCodiceFiscale, type ExplainInput } from './explain';

@@ -34,6 +34,48 @@ export interface DecodedCodiceFiscale {
 export type DecodeResult =
   { ok: true; value: DecodedCodiceFiscale } | { ok: false; error: DecodeError; code: string };
 
+export type CharKind = 'lettera' | 'cifra' | 'mese';
+
+/** What each of the 16 positions must contain ("cifra" also accepts omocodia letters). */
+export const CF_CHAR_KINDS: readonly CharKind[] = [
+  'lettera',
+  'lettera',
+  'lettera',
+  'lettera',
+  'lettera',
+  'lettera',
+  'cifra',
+  'cifra',
+  'mese',
+  'cifra',
+  'cifra',
+  'lettera',
+  'cifra',
+  'cifra',
+  'cifra',
+  'lettera',
+];
+
+const fits = (ch: string, kind: CharKind) =>
+  kind === 'lettera'
+    ? /^[A-Z]$/.test(ch)
+    : kind === 'mese'
+      ? MONTH_CODES.includes(ch)
+      : /^[0-9LMNPQRSTUV]$/.test(ch);
+
+/**
+ * The first character in the wrong place, for inline feedback while typing
+ * ("Il 7° carattere dovrebbe essere una cifra"). Null if what is there so far is fine.
+ */
+export function firstFormatError(input: string): { position: number; expected: CharKind } | null {
+  const code = cleanCode(input).slice(0, 16);
+  for (let i = 0; i < code.length; i++) {
+    const kind = CF_CHAR_KINDS[i] as CharKind;
+    if (!fits(code[i] as string, kind)) return { position: i, expected: kind };
+  }
+  return null;
+}
+
 /** "rss mra 85t10 h501o" → "RSSMRA85T10H501O" */
 export function cleanCode(input: string): string {
   return input.toUpperCase().replace(/[\s-]/g, '');

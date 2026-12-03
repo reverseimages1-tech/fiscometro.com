@@ -1,5 +1,5 @@
 import { toIsoDate, type DateParts } from './date/date';
-import { createSearchIndex } from './text/search';
+import { createSearchIndex, type SearchIndex } from './text/search';
 
 /** A comune or foreign state with the period its code was valid (packages/data). */
 export interface Place {
@@ -12,6 +12,10 @@ export interface Place {
   validFrom: string;
   validTo: string | null;
   kind: 'comune' | 'estero';
+  /** Other official name, also searchable (e.g. "Bozen"). */
+  altName?: string | null;
+  /** Ceased foreign states: the states that replaced it. */
+  successors?: string[] | null;
 }
 
 export interface PlaceMatch {
@@ -48,7 +52,17 @@ export interface PlaceLookup {
     query: string,
     options?: { date?: DateParts; kind?: Place['kind']; limit?: number },
   ): PlaceMatch[];
+  /**
+   * Builds the name-search index ahead of the first search (e.g. when a field gets focus).
+   * Search indexes are built lazily: pages that only look up codes never pay for them.
+   */
+  prepareSearch(kind?: Place['kind']): void;
 }
+
+const searchTexts = (p: Place) => {
+  const texts = p.prov ? [p.name, `${p.name} ${p.prov}`] : [p.name];
+  return p.altName ? [...texts, p.altName] : texts;
+};
 
 export function createPlaceLookup(places: readonly Place[]): PlaceLookup {
   const byCode = new Map<string, Place[]>();
@@ -57,9 +71,19 @@ export function createPlaceLookup(places: readonly Place[]): PlaceLookup {
     list.push(place);
     byCode.set(place.code, list);
   }
-  const index = createSearchIndex(places, (p) =>
-    p.prov ? [p.name, `${p.name} ${p.prov}`] : p.name,
-  );
+  // One lazy index per kind, so a foreign-state search is never crowded out by comuni.
+  const indexes = new Map<Place['kind'] | 'all', SearchIndex<Place>>();
+  const indexFor = (kind: Place['kind'] | 'all') => {
+    let index = indexes.get(kind);
+    if (!index) {
+      index = createSearchIndex(
+        kind === 'all' ? places : places.filter((p) => p.kind === kind),
+        searchTexts,
+      );
+      indexes.set(kind, index);
+    }
+    return index;
+  };
 
   return {
     byCode(code, date) {
@@ -87,8 +111,7 @@ export function createPlaceLookup(places: readonly Place[]): PlaceLookup {
       const iso = date ? toIsoDate(date) : null;
       const seen = new Set<string>();
       const matches: PlaceMatch[] = [];
-      for (const place of index.search(query, limit * 6)) {
-        if (kind && place.kind !== kind) continue;
+      for (const place of indexFor(kind ?? 'all').search(query, limit * 6)) {
         const validAtDate = iso ? validOn(place, iso) : place.validTo === null;
         // One entry per code + name; prefer the record valid at the date.
         const key = `${place.code}|${place.name}`;
@@ -99,6 +122,10 @@ export function createPlaceLookup(places: readonly Place[]): PlaceLookup {
       // Valid places first, otherwise keep search ranking (stable sort).
       matches.sort((a, b) => Number(b.validAtDate) - Number(a.validAtDate));
       return matches.slice(0, limit);
+    },
+
+    prepareSearch(kind) {
+      indexFor(kind ?? 'all');
     },
   };
 }
