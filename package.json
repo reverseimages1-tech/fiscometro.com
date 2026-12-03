@@ -19,10 +19,12 @@
     "format": "prettier --write .",
     "budget": "pnpm --filter @fiscometro/web budget",
     "test:e2e": "pnpm --filter @fiscometro/web test:e2e",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm budget && pnpm test:e2e"
+    "lhci": "lhci autorun",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm budget && pnpm test:e2e && pnpm lhci"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "@types/node": "^22",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",

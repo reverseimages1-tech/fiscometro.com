@@ -10,3 +10,4 @@ blob-report/
 # generated data (scripts/import-*.ts)
 packages/data/*.json
 !packages/data/package.json
+.lighthouseci/

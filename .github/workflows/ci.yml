@@ -50,10 +50,15 @@ jobs:
       - name: E2E + accessibility (axe)
         run: pnpm test:e2e
 
-      - name: Upload Playwright report on failure
+      - name: Lighthouse CI (95+ on every tool page)
+        run: pnpm lhci
+
+      - name: Upload test and Lighthouse reports on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
-          path: apps/web/test-results/
+          name: reports
+          path: |
+            apps/web/test-results/
+            .lighthouseci/
           retention-days: 7

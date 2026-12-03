@@ -2,7 +2,14 @@ import { expect, test } from '@playwright/test';
 import { waitForIsland } from './helpers';
 
 test('page basics: Italian, one h1, disclaimer, no horizontal scroll', async ({ page }) => {
-  for (const path of ['/', '/dev/components/']) {
+  for (const path of [
+    '/',
+    '/codice-fiscale-inverso/',
+    '/verifica-codice-fiscale/',
+    '/codice-fiscale-estero/',
+    '/codice-fiscale-neonato/',
+    '/dev/components/',
+  ]) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'it');
     await expect(page.locator('h1')).toHaveCount(1);

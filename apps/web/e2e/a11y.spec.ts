@@ -17,8 +17,48 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {
     test.use({ colorScheme });
 
-    test('homepage has no axe violations', async ({ page }) => {
+    for (const path of [
+      '/',
+      '/codice-fiscale-inverso/',
+      '/verifica-codice-fiscale/',
+      '/codice-fiscale-estero/',
+      '/codice-fiscale-neonato/',
+    ]) {
+      test(`${path} has no axe violations`, async ({ page }) => {
+        await page.goto(path);
+        expect(await violations(page)).toEqual([]);
+      });
+    }
+
+    test('calcolo with result, Recenti and explanation has no axe violations', async ({ page }) => {
       await page.goto('/');
+      await waitForIsland(page, 'CodiceFiscaleCalcolo');
+      await page.getByRole('button', { name: /Prova con un esempio/ }).click();
+      await expect(page.locator('output').first()).toHaveText('RSSMRA85T10H501O');
+      await page.getByRole('button', { name: /Comune$/ }).click();
+      await expect(page.getByRole('heading', { name: 'Recenti' })).toBeVisible({ timeout: 5000 });
+      expect(await violations(page)).toEqual([]);
+    });
+
+    test('inverso with errors and corrections has no axe violations', async ({ page }) => {
+      await page.goto('/codice-fiscale-inverso/');
+      await waitForIsland(page, 'CodiceFiscaleInverso');
+      await page
+        .getByRole('textbox', { name: 'Codice fiscale', exact: true })
+        .fill('RSSMRA85T10H510O');
+      await expect(page.getByRole('heading', { name: 'Forse intendevi…' })).toBeVisible();
+      expect(await violations(page)).toEqual([]);
+    });
+
+    test('verifica with data comparison has no axe violations', async ({ page }) => {
+      await page.goto('/verifica-codice-fiscale/');
+      await waitForIsland(page, 'VerificaCodiceFiscale');
+      await page
+        .getByRole('textbox', { name: 'Codice fiscale da verificare', exact: true })
+        .fill('RSSMRA85T10H501O');
+      await page.getByText('Confronta con i dati anagrafici').click();
+      await page.getByLabel('Nome', { exact: true }).fill('Marco');
+      await expect(page.getByText('Alcuni dati non corrispondono al codice')).toBeVisible();
       expect(await violations(page)).toEqual([]);
     });
 
