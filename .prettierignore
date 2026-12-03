@@ -7,3 +7,6 @@ docs/spec.md
 playwright-report/
 test-results/
 blob-report/
+# generated data (scripts/import-*.ts)
+packages/data/*.json
+!packages/data/package.json

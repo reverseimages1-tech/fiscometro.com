@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "comuni": {
+      "url": "https://www.anagrafenazionale.interno.it/wp-content/uploads/ANPR_archivio_comuni.csv",
+      "page": "https://www.anagrafenazionale.interno.it/area-tecnica/tabelle-di-decodifica/",
+      "lastModified": "Fri, 05 Jun 2026 08:36:39 GMT",
+      "sha256": "2a83f63414e43eae4ceba69b3c752d41fe8d091ff5a793fed3a5733041535530",
+      "fetchedAt": "2026-12-03"
+    },
+    "istatComuni": {
+      "url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx",
+      "page": "https://www.istat.it/it/archivio/6789",
+      "lastModified": "Thu, 26 Feb 2026 16:17:49 GMT",
+      "sha256": "83842076860450f7e482daecea6b7a769f5f93d0bf5b0d48802b44896d7a26d5",
+      "fetchedAt": "2026-12-03"
+    },
+    "statiEsteri": {
+      "url": "https://www.anagrafenazionale.interno.it/wp-content/uploads/tabella_2_statiesteri.xlsx",
+      "page": "https://www.anagrafenazionale.interno.it/area-tecnica/tabelle-di-decodifica/",
+      "lastModified": "Fri, 12 Jan 2024 09:21:46 GMT",
+      "sha256": "9a1843f89ad6a0f6809bee93150c2c8f4a1d92130eddfdd03657b270614b4ed6",
+      "fetchedAt": "2026-12-03"
+    }
+  },
+  "counts": {
+    "comuniRecords": 11713,
+    "comuniActive": 7894,
+    "istatComuniActive": 7894,
+    "statiEsteri": 197
+  }
+}

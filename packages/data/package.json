@@ -2,5 +2,20 @@
   "name": "@fiscometro/data",
   "version": "0.0.0",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./comuni.json": "./comuni.json",
+    "./stati-esteri.json": "./stati-esteri.json",
+    "./sources.json": "./sources.json"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@fiscometro/calc-core": "workspace:^",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
 }
