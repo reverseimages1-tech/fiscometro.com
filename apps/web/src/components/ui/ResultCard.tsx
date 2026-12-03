@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useId, useState } from 'preact/hooks';
+import { useEffect, useId, useRef, useState } from 'preact/hooks';
 import { buttonClass, cx } from '../../lib/ui';
 import { CopyIcon, InfoIcon, ShareIcon } from './icons';
 import { useToast } from './Toast';
@@ -17,6 +17,14 @@ export interface ResultCardProps {
   children?: ComponentChildren;
   /** Open the breakdown by default. */
   explainOpen?: boolean;
+  /** Extra buttons (e.g. download image, print). */
+  actions?: ComponentChildren;
+  /** Content under the buttons, always visible (notes). */
+  footer?: ComponentChildren;
+  /** Mobile: a small bar with the result + Copia when the card scrolls out of view (spec §5). */
+  stickyOnMobile?: boolean;
+  /** Called after a successful copy (e.g. to save the calculation in "Recenti"). */
+  onCopy?: () => void;
 }
 
 /**
@@ -31,19 +39,35 @@ export function ResultCard({
   shareTitle,
   children,
   explainOpen = false,
+  actions,
+  footer,
+  stickyOnMobile = false,
+  onCopy,
 }: ResultCardProps) {
   const id = useId();
   const toast = useToast();
+  const ref = useRef<HTMLElement>(null);
   const [canShare, setCanShare] = useState(false);
   const [explain, setExplain] = useState(explainOpen);
+  const [offscreen, setOffscreen] = useState(false);
 
   useEffect(() => setCanShare(typeof navigator.share === 'function'), []);
+
+  useEffect(() => {
+    if (!stickyOnMobile || !ref.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setOffscreen(!entry?.isIntersecting), {
+      threshold: 0,
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [stickyOnMobile]);
 
   async function copy() {
     if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
       toast.show('Copiato!');
+      onCopy?.();
     } catch {
       toast.show('Copia non riuscita');
     }
@@ -64,8 +88,9 @@ export function ResultCard({
 
   return (
     <section
+      ref={ref}
       aria-labelledby={`${id}-label`}
-      class="rounded-card border border-border bg-surface p-5 shadow-card sm:p-6"
+      class="print-result rounded-card border border-border bg-surface p-5 shadow-card sm:p-6"
     >
       <h2 id={`${id}-label`} class="text-sm font-semibold text-muted md:text-[15px]">
         {label}
@@ -81,7 +106,7 @@ export function ResultCard({
         {value ?? placeholder}
       </output>
 
-      <div class="mt-4 flex flex-wrap gap-2">
+      <div class="no-print mt-4 flex flex-wrap gap-2">
         <button type="button" class={buttonClass('primary')} onClick={copy} disabled={!value}>
           <CopyIcon /> Copia
         </button>
@@ -101,11 +126,29 @@ export function ResultCard({
             <InfoIcon /> Spiega
           </button>
         )}
+        {actions}
       </div>
 
       {children && (
         <div id={`${id}-explain`} hidden={!explain} class="mt-5 border-t border-border pt-5">
           {children}
+        </div>
+      )}
+      {footer}
+
+      {stickyOnMobile && value && offscreen && (
+        <div class="no-print fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-border bg-surface px-4 py-3 shadow-card md:hidden">
+          <span
+            class={cx(
+              'min-w-0 truncate text-lg font-semibold',
+              mono && 'font-mono tracking-[0.06em]',
+            )}
+          >
+            {value}
+          </span>
+          <button type="button" class={buttonClass('primary', 'sm')} onClick={copy}>
+            <CopyIcon class="size-4" /> Copia
+          </button>
         </div>
       )}
       {toast.node}

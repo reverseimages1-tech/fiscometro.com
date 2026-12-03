@@ -12,8 +12,10 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
     "@astrojs/preact": "^6.1.6",
     "@fiscometro/calc-core": "workspace:^",
+    "@fiscometro/data": "workspace:^",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
