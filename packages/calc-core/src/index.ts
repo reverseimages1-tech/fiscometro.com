@@ -15,3 +15,5 @@ export {
   type DateParseResult,
   type DateParts,
 } from './date/date';
+export * from './codice-fiscale';
+export { createPlaceLookup, type Place, type PlaceLookup, type PlaceMatch } from './places';

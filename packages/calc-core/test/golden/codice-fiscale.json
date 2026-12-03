@@ -1,0 +1,491 @@
+{
+  "description": "Golden cases for computeCodiceFiscale. First 15 characters derived by hand from the DM 23/12/1976 rules; check character from test/reference-check-char.ts (independent of the engine), which reproduces the published codes. Fictitious people.",
+  "cases": [
+    {
+      "cognome": "Moretti",
+      "nome": "Matteo",
+      "sesso": "M",
+      "dataNascita": "1991-04-08",
+      "codiceLuogo": "F205",
+      "expected": "MRTMTT91D08F205J",
+      "source": "en.wikipedia.org/wiki/Italian_fiscal_code (MRTMTT91D08F205J)"
+    },
+    {
+      "cognome": "Miller",
+      "nome": "Samantha",
+      "sesso": "F",
+      "dataNascita": "1982-09-25",
+      "codiceLuogo": "Z404",
+      "expected": "MLLSNT82P65Z404U",
+      "source": "en.wikipedia.org/wiki/Italian_fiscal_code (MLLSNT82P65Z404U)"
+    },
+    {
+      "cognome": "Rossi",
+      "nome": "Mario",
+      "sesso": "M",
+      "dataNascita": "1985-12-10",
+      "codiceLuogo": "A562",
+      "expected": "RSSMRA85T10A562S",
+      "source": "widely published example (RSSMRA85T10A562S)"
+    },
+    {
+      "cognome": "Rossi",
+      "nome": "Mario",
+      "sesso": "M",
+      "dataNascita": "1985-12-10",
+      "codiceLuogo": "H501",
+      "expected": "RSSMRA85T10H501O",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Bianchi",
+      "nome": "Laura",
+      "sesso": "F",
+      "dataNascita": "1990-01-01",
+      "codiceLuogo": "F205",
+      "expected": "BNCLRA90A41F205I",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Verdi",
+      "nome": "Giuseppe",
+      "sesso": "M",
+      "dataNascita": "1975-03-15",
+      "codiceLuogo": "L219",
+      "expected": "VRDGPP75C15L219H",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "D'Amico",
+      "nome": "Anna",
+      "sesso": "F",
+      "dataNascita": "2001-02-28",
+      "codiceLuogo": "F839",
+      "expected": "DMCNNA01B68F839C",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "De Luca",
+      "nome": "Gianfranco",
+      "sesso": "M",
+      "dataNascita": "1968-07-04",
+      "codiceLuogo": "A944",
+      "expected": "DLCGFR68L04A944Z",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Fo",
+      "nome": "Dario",
+      "sesso": "M",
+      "dataNascita": "1926-03-24",
+      "codiceLuogo": "D704",
+      "expected": "FOXDRA26C24D704P",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Hu",
+      "nome": "Li",
+      "sesso": "F",
+      "dataNascita": "1995-06-30",
+      "codiceLuogo": "Z114",
+      "expected": "HUXLIX95H70Z114T",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Bo",
+      "nome": "Ugo",
+      "sesso": "M",
+      "dataNascita": "1950-11-11",
+      "codiceLuogo": "H501",
+      "expected": "BOXGUO50S11H501R",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ferrari",
+      "nome": "Ea",
+      "sesso": "F",
+      "dataNascita": "2000-02-29",
+      "codiceLuogo": "H501",
+      "expected": "FRREAX00B69H501K",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Galli",
+      "nome": "Niccolò",
+      "sesso": "M",
+      "dataNascita": "1969-05-03",
+      "codiceLuogo": "D704",
+      "expected": "GLLNCL69E03D704Y",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Conti",
+      "nome": "Yuri",
+      "sesso": "M",
+      "dataNascita": "1988-08-20",
+      "codiceLuogo": "F205",
+      "expected": "CNTYRU88M20F205Z",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Sant'Angelo",
+      "nome": "Maria Grazia",
+      "sesso": "F",
+      "dataNascita": "1955-10-01",
+      "codiceLuogo": "C351",
+      "expected": "SNTMGR55R41C351X",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Zanetti",
+      "nome": "Ilaria",
+      "sesso": "F",
+      "dataNascita": "2010-12-31",
+      "codiceLuogo": "I726",
+      "expected": "ZNTLRI10T71I726K",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Esposito",
+      "nome": "Ciro",
+      "sesso": "M",
+      "dataNascita": "1979-09-09",
+      "codiceLuogo": "F839",
+      "expected": "SPSCRI79P09F839Z",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Russo",
+      "nome": "Francesca",
+      "sesso": "F",
+      "dataNascita": "1999-06-15",
+      "codiceLuogo": "C351",
+      "expected": "RSSFNC99H55C351O",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ricci",
+      "nome": "Riccardo",
+      "sesso": "M",
+      "dataNascita": "2004-01-31",
+      "codiceLuogo": "A001",
+      "expected": "RCCRCR04A31A001M",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Marino",
+      "nome": "Martina",
+      "sesso": "F",
+      "dataNascita": "1983-04-30",
+      "codiceLuogo": "H501",
+      "expected": "MRNMTN83D70H501V",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Greco",
+      "nome": "Paola",
+      "sesso": "F",
+      "dataNascita": "1977-08-18",
+      "codiceLuogo": "F205",
+      "expected": "GRCPLA77M58F205P",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Bruno",
+      "nome": "Marco",
+      "sesso": "M",
+      "dataNascita": "1960-02-01",
+      "codiceLuogo": "L219",
+      "expected": "BRNMRC60B01L219I",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Masi",
+      "nome": "Na",
+      "sesso": "F",
+      "dataNascita": "1993-11-07",
+      "codiceLuogo": "Z700",
+      "expected": "MSANAX93S47Z700S",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "O'Brien",
+      "nome": "Sean",
+      "sesso": "M",
+      "dataNascita": "1970-05-21",
+      "codiceLuogo": "Z114",
+      "expected": "BRNSNE70E21Z114M",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Rossi-Bianchi",
+      "nome": "Elena",
+      "sesso": "F",
+      "dataNascita": "1987-07-07",
+      "codiceLuogo": "A944",
+      "expected": "RSSLNE87L47A944C",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Pellè",
+      "nome": "Noemi",
+      "sesso": "F",
+      "dataNascita": "1998-10-10",
+      "codiceLuogo": "D704",
+      "expected": "PLLNMO98R50D704F",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "  de la cruz ",
+      "nome": "josé luis",
+      "sesso": "M",
+      "dataNascita": "1965-12-25",
+      "codiceLuogo": "Z404",
+      "expected": "DLCJLS65T25Z404Q",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Gallo",
+      "nome": "Luca",
+      "sesso": "M",
+      "dataNascita": "2000-01-01",
+      "codiceLuogo": "H501",
+      "expected": "GLLLCU00A01H501K",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Conte",
+      "nome": "Sofia",
+      "sesso": "F",
+      "dataNascita": "1972-12-31",
+      "codiceLuogo": "F205",
+      "expected": "CNTSFO72T71F205K",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Fontana",
+      "nome": "Giovanni",
+      "sesso": "M",
+      "dataNascita": "1925-05-05",
+      "codiceLuogo": "L219",
+      "expected": "FNTGNN25E05L219T",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Romano",
+      "nome": "Leonardo",
+      "sesso": "M",
+      "dataNascita": "2024-03-01",
+      "codiceLuogo": "H501",
+      "expected": "RMNLRD24C01H501S",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Colombo",
+      "nome": "Giulia",
+      "sesso": "F",
+      "dataNascita": "2015-09-12",
+      "codiceLuogo": "F205",
+      "expected": "CLMGLI15P52F205P",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ricci",
+      "nome": "Aurora",
+      "sesso": "F",
+      "dataNascita": "2020-02-29",
+      "codiceLuogo": "A944",
+      "expected": "RCCRRA20B69A944C",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Lombardi",
+      "nome": "Alessandro",
+      "sesso": "M",
+      "dataNascita": "1981-06-06",
+      "codiceLuogo": "C351",
+      "expected": "LMBLSN81H06C351O",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Moretti",
+      "nome": "Giorgia",
+      "sesso": "F",
+      "dataNascita": "1994-08-08",
+      "codiceLuogo": "I726",
+      "expected": "MRTGRG94M48I726V",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Barbieri",
+      "nome": "Andrea",
+      "sesso": "M",
+      "dataNascita": "1979-04-17",
+      "codiceLuogo": "A001",
+      "expected": "BRBNDR79D17A001C",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Fontana",
+      "nome": "Emma",
+      "sesso": "F",
+      "dataNascita": "2012-07-19",
+      "codiceLuogo": "A562",
+      "expected": "FNTMME12L59A562A",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ae",
+      "nome": "Io",
+      "sesso": "M",
+      "dataNascita": "1945-04-25",
+      "codiceLuogo": "H501",
+      "expected": "AEXIOX45D25H501Y",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ng",
+      "nome": "Kim",
+      "sesso": "F",
+      "dataNascita": "1991-03-03",
+      "codiceLuogo": "Z404",
+      "expected": "NGXKMI91C43Z404M",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Costa",
+      "nome": "Bernardo",
+      "sesso": "M",
+      "dataNascita": "1956-01-15",
+      "codiceLuogo": "F839",
+      "expected": "CSTBNR56A15F839B",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ferri",
+      "nome": "Carlo",
+      "sesso": "M",
+      "dataNascita": "1949-10-30",
+      "codiceLuogo": "H501",
+      "expected": "FRRCRL49R30H501F",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Rea",
+      "nome": "Ugo",
+      "sesso": "M",
+      "dataNascita": "1938-02-14",
+      "codiceLuogo": "D704",
+      "expected": "REAGUO38B14D704Z",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Wyatt",
+      "nome": "Wendy",
+      "sesso": "F",
+      "dataNascita": "1997-05-05",
+      "codiceLuogo": "Z114",
+      "expected": "WYTWDY97E45Z114U",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Mancini",
+      "nome": "Chiara",
+      "sesso": "F",
+      "dataNascita": "1986-11-23",
+      "codiceLuogo": "L219",
+      "expected": "MNCCHR86S63L219E",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Rizzo",
+      "nome": "Matteo",
+      "sesso": "M",
+      "dataNascita": "2008-08-31",
+      "codiceLuogo": "F205",
+      "expected": "RZZMTT08M31F205Y",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Lombardo",
+      "nome": "Francesco",
+      "sesso": "M",
+      "dataNascita": "1952-09-30",
+      "codiceLuogo": "C351",
+      "expected": "LMBFNC52P30C351B",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Giordano",
+      "nome": "Beatrice",
+      "sesso": "F",
+      "dataNascita": "1963-06-01",
+      "codiceLuogo": "F839",
+      "expected": "GRDBRC63H41F839H",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Rinaldi",
+      "nome": "Pietro",
+      "sesso": "M",
+      "dataNascita": "1971-02-28",
+      "codiceLuogo": "A944",
+      "expected": "RNLPTR71B28A944O",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Caruso",
+      "nome": "Simone",
+      "sesso": "M",
+      "dataNascita": "2003-10-10",
+      "codiceLuogo": "C351",
+      "expected": "CRSSMN03R10C351H",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Ferrara",
+      "nome": "Valentina",
+      "sesso": "F",
+      "dataNascita": "1992-01-19",
+      "codiceLuogo": "F839",
+      "expected": "FRRVNT92A59F839O",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Gatti",
+      "nome": "Lorenzo",
+      "sesso": "M",
+      "dataNascita": "2011-12-12",
+      "codiceLuogo": "F205",
+      "expected": "GTTLNZ11T12F205S",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Pellegrini",
+      "nome": "Camilla",
+      "sesso": "F",
+      "dataNascita": "1984-03-08",
+      "codiceLuogo": "I726",
+      "expected": "PLLCLL84C48I726Y",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Smith",
+      "nome": "John",
+      "sesso": "M",
+      "dataNascita": "1978-07-04",
+      "codiceLuogo": "Z700",
+      "expected": "SMTJHN78L04Z700C",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    },
+    {
+      "cognome": "Brown",
+      "nome": "Olivia",
+      "sesso": "F",
+      "dataNascita": "2005-04-15",
+      "codiceLuogo": "Z404",
+      "expected": "BRWLVO05D55Z404S",
+      "source": "hand-derived (DM 23/12/1976 rules)"
+    }
+  ]
+}
